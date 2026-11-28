@@ -1,0 +1,176 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite}
+\usepackage{stfloats}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={Visual Evaluation of Heterogeneous Email Effects Using a Random Forest T-Learner},pdfauthor={Nguyễn Xuân Kiệt}}
+\newcommand{\emailmens}{Men's Email}
+\newcommand{\emailwomens}{Women's Email}
+\begin{document}
+
+\title{Visual Evaluation of Heterogeneous Email Effects\\Using a Random Forest T-Learner}
+\input{author.tex}
+\maketitle
+
+\begin{abstract}
+An email campaign can increase website visits on average without identifying which customers benefit most. This study uses the randomized Hillstrom experiment, containing 64,000 customer records, to connect average campaign effects, heterogeneous-effect estimation, and visual model assessment. Three linked research questions examine differences between randomized arms, observed effects across predicted-score groups, and agreement between predicted and observed effects across purchase-history groups. A T-Learner fits three Random Forest classifiers, selects a shared configuration on validation data, and evaluates two campaign-versus-control comparisons on a held-out test set. The full-data visit effects are 7.66 percentage points for Men's Email and 4.52 for Women's Email. Women's test effects increase more clearly across score tiers, whereas Men's predicted separation exceeds the observed separation. Qini comparisons do not establish a consistent advantage over both random targeting and a simple purchase-history rule. Visual comparisons also expose subgroup discrepancies. The findings support average campaign effectiveness while limiting claims about personalized targeting and individual causal accuracy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+data visualization, uplift modeling, T-Learner, random forest, heterogeneous treatment effects, email marketing
+\end{IEEEkeywords}
+
+\section{Introduction and Related Work}
+Email targeting requires distinguishing likely responders from customers whose behavior changes because of contact. A customer may visit with or without an email; a high predicted visit probability therefore does not necessarily imply a large incremental effect. Random assignment provides a control comparison, while heterogeneous-effect modeling investigates how that comparison varies with customer characteristics.
+
+Hillstrom's public experiment assigns customers to a men's merchandise email, a women's merchandise email, or no email, with outcomes tracked for two weeks~\cite{hillstrom2008}. Campaign names describe email content and do not identify customer gender.
+
+K\"unzel et al.~\cite{kunzel2019} formalize meta-learners that adapt supervised learning to conditional average treatment effect estimation. Their T-Learner estimates treatment and control response functions separately and subtracts the predictions. The approach is transparent, but errors in the response models propagate into their difference; flexibility alone does not guarantee accurate effects. Random Forests combine randomized trees~\cite{breiman2001} and provide a practical base learner for nonlinear tabular relationships. Qini evaluates uplift rankings relative to random targeting~\cite{skliftqini}; ordinary classification metrics address a different objective.
+
+This study contributes a reproducible visual assessment linking average effects, model-based rankings, and interpretable customer groups. The emphasis is on whether the evidence supports the model's intended use and on making disagreements visible.
+
+\section{Research Questions}
+\begin{enumerate}
+    \item \textbf{RQ1:} How do website visit outcomes differ across the three randomized email groups?
+    \item \textbf{RQ2:} Can a T-Learner identify customer groups with larger incremental visit effects on held-out data?
+    \item \textbf{RQ3:} How do predicted and observed email effects vary across purchase-history groups?
+\end{enumerate}
+RQ1 establishes campaign-level effects. RQ2 tests whether model scores distinguish groups with different observed effects. RQ3 uses characteristics known before contact to interpret where predictions agree with the experimental evidence.
+
+\section{Data and Methodology}
+\subsection{Data, Audit, and Analysis Scope}
+The CSV contains 64,000 rows and 12 source columns. The control, Men's, and Women's arms contain 21,306, 21,307, and 21,387 records, respectively. The main outcome, \texttt{visit}, indicates a website visit during the two-week follow-up. There are 9,394 positive visits and 578 purchases. Visit supplies more events for learning and evaluation; purchase and spending remain secondary outcomes.
+
+Seven pre-campaign features are used: months since the last purchase (\texttt{recency}), prior-year spending (\texttt{history}), prior men's and women's merchandise purchases (\texttt{mens}, \texttt{womens}), new-customer status (\texttt{newbie}), purchase channel, and area category (\texttt{zip\_code}). The last variable represents Urban, Suburban, or Rural, rather than a numerical postal code. The redundant spending band, \texttt{history\_segment}, is omitted. Treatment, outcomes, and the generated row index are excluded from predictors.
+
+Checks cover missingness, ranges, binary domains, arm labels, and visit--purchase--spending consistency. No missing values are present. The 6,562 exact repeated rows after first occurrences are retained: without customer identifiers, equal recorded values do not establish duplicate customers. The generated \texttt{row\_id} records source position only. The maximum absolute standardized mean difference between campaign and control covariates is 0.0137, indicating close balance in measured characteristics; balance does not itself prove random assignment.
+
+\subsection{Estimand and T-Learner Logic}
+Let $T\in\{0,m,w\}$ denote control, Men's, or Women's assignment, $X$ the pre-campaign features, and $Y(t)$ the potential visit outcome under arm $t$. For campaign $t$, the target is
+\begin{equation}
+\tau_t(x)=\mathbb{E}[Y(t)-Y(0)\mid X=x].
+\end{equation}
+Random assignment supports identification through response differences, assuming consistent treatment, no interference, and adequate support. Only one potential outcome is observed per person, so individual treatment effects cannot be checked directly.
+
+The three-arm extension shares one control model across two T-Learner comparisons:
+\begin{align}
+\widehat\mu_t(x)&=\widehat P(Y=1\mid X=x,T=t),\\
+\widehat\tau_t(x)&=\widehat\mu_t(x)-\widehat\mu_0(x),\quad t\in\{m,w\}.
+\end{align}
+Each response model learns only from its own randomized arm. During inference, the same feature vector passes through all three fitted models (Fig.~\ref{fig:method}). For a hypothetical customer, probabilities $(0.12,0.23,0.17)$ imply predicted effects of 11 and 5 percentage points (pp). These illustrate model arithmetic, not observed individual effects. An effect of 0.05 means 5 pp, rather than a relative increase of 5\%.
+
+\begin{figure*}[!tb]
+    \centering
+    \includegraphics[width=0.94\textwidth]{fig01_methodology.pdf}
+    \caption{T-Learner training and inference. Three arm-specific Random Forests share an encoder. After validation selection, all models are refitted on 80\% development data. At inference, the same customer's pre-campaign features are scored under every arm before campaign--control subtraction.}
+    \label{fig:method}
+\end{figure*}
+
+\subsection{Preprocessing, Selection, and Final Fit}
+An arm-stratified split assigns 38,400 rows to training, 12,800 to validation, and 12,800 to testing. The base seed is 42. Channel and area category are one-hot encoded; five numerical/binary inputs pass through unchanged, producing 11 encoded columns. The encoder is fitted on training data during selection and on development data during the final refit. Numerical standardization is unnecessary for tree thresholds.
+
+Each arm uses a Random Forest classifier~\cite{sklearnrf} with 300 trees, Gini splits, bootstrap sampling, a feature-subsampling setting of 0.8, and no class reweighting. Depths $\{6,12\}$ and minimum leaf sizes $\{50,150,300\}$ define six candidates. One shared configuration maximizes mean normalized Qini across the two validation campaign--control pairs. Ties favor shallower trees and larger leaves. Depth 6 and minimum leaf size 50 are selected, with mean validation Qini 0.05336. The encoder and three forests are refitted on 51,200 development rows before scoring test data. Test outcomes do not select settings or targeting fractions.
+
+\subsection{Evaluation and Uncertainty}
+RQ1 uses full-data visit rates and campaign-minus-control differences. Wilson intervals describe rates; Newcombe--Wilson intervals describe differences~\cite{newcombe1998}. RQ2 forms Low, Medium, and High score tertiles within each test campaign--control pair, using scores without outcomes and keeping ties together. Observed uplift is the treated-minus-control visit rate within a group; its confidence interval (CI) is distinct from uncertainty in individual predictions.
+
+Ranking comparisons use the T-Learner, a binary history rule (\texttt{mens} for Men's and \texttt{womens} for Women's), and expected random targeting. With $R_t,R_c$ positive outcomes and $N_t,N_c$ arm counts among the top $k$ selected pair records, Qini gain is
+\begin{equation}
+G(k)=R_t(k)-R_c(k)\frac{N_t(k)}{N_c(k)}.
+\end{equation}
+Normalized Qini subtracts the random diagonal's area and divides by an outcome-based reference area, permitting negative effects in the reference curve~\cite{skliftqini}. It is dimensionless, not a percentage-point effect. Tied scores form whole curve blocks with interpolation.
+
+Ranking uncertainty uses 2,000 bootstrap replicates~\cite{efron1979}, resampling within each arm. Methods share each resampled pair, so their Qini differences have paired percentile CIs. The fitted model stays fixed: these intervals omit training and selection uncertainty. RQ3 compares mean predicted and observed effects in Men only, Women only, and Both purchase-history groups. Six direct subgroup contrasts use normal-approximation CIs and Holm-adjusted $p$-values~\cite{holm1979}. CIs remain pointwise. Brier score, log loss, receiver operating characteristic area (ROC AUC), and calibration assess outcome models only within their observed arms.
+
+\subsection{Visual Design and Reproducibility}
+Figures use consistent blue and purple campaign colors, gray for control/reference, aligned panels, and explicit units. Points and intervals show effect magnitude and uncertainty; dashed or hollow symbols distinguish predictions from observations. Shared scales support campaign comparisons. The diagram explains the technique; effect plots communicate findings; Qini curves check rankings while outcome diagnostics assess response probabilities.
+
+The Python implementation saves split assignments, configuration locks, predictions, tables, and SHA-256 manifests for inspection. Notebooks recompute key analyses and verify agreement with saved artifacts; the pipeline generates bootstrap estimates and figures. An isolated full run reproduced the numerical tables and predictions.
+
+\section{Results and Visual Evidence}
+\subsection{RQ1: Positive Average Visit Effects}
+Visit rates are 10.62\% without email, 18.28\% for Men's, and 15.14\% for Women's. Men's effect is 7.66 pp (95\% CI [7.00, 8.32]); Women's is 4.52 pp [3.89, 5.16]. Figure~\ref{fig:average} separates raw rates from incremental effects and shows both intervals above zero. Randomization supports average campaign effects within this experiment. These are separate comparisons with control, not a direct test between the campaigns. Average effectiveness motivates RQ2 but does not identify whom to prioritize.
+
+\begin{figure*}[!tb]
+    \centering
+    \includegraphics[width=\textwidth]{fig03_visit_effects.pdf}
+    \caption{RQ1, all 64,000 rows. Left: visit rates with Wilson 95\% CIs. Right: campaign-minus-control effects with pointwise Newcombe--Wilson 95\% CIs. Both campaigns increase average visits; the right panel does not directly compare the two campaigns.}
+    \label{fig:average}
+\end{figure*}
+
+\subsection{RQ2: Uneven Evidence for Useful Rankings}
+Across 12,800 test records, mean predicted uplift is 7.68 pp for Men's and 4.48 pp for Women's. The Men's and Women's test pairs contain 8,523 and 8,538 records and share the same 4,261 controls. Similarity between mean scores and full-data effects does not establish ranking quality.
+
+Women's observed tier effects increase from 1.65 to 4.13 and 8.72 pp (Fig.~\ref{fig:tiers}). Men's increase only from 6.77 to 7.29 and 8.22 pp, while predicted means span 4.21--11.58 pp. Thus, Men's score separation exceeds the observed separation. Tier patterns are descriptive; they do not independently test every between-tier difference or establish superiority to a baseline.
+
+\begin{figure*}[!tb]
+    \centering
+    \includegraphics[width=\textwidth]{fig05_score_tiers.pdf}
+    \caption{RQ2, held-out campaign--control pairs. Score-only tertiles keep ties together. Colored points show observed effects with pointwise Newcombe--Wilson 95\% CIs; diamonds show mean predictions. Women's effects separate more clearly, whereas Men's predicted separation exceeds the observed separation.}
+    \label{fig:tiers}
+\end{figure*}
+
+Men's normalized Qini is 0.0145 (95\% CI [$-0.0177$, 0.0492]); the history rule is $-0.0300$. Women's Qini is 0.0757 [0.0381, 0.1132], versus 0.0826 for the history rule. Figure~\ref{fig:qini} makes the ranking paths visible, while Table~\ref{tab:qini} compares methods directly. Men's model improves on the weak history rule but is not clearly above random. Women's improves on random but not demonstrably on history. There is no consistent advantage over both baselines. Failure to establish improvement is not evidence of equivalence.
+
+\begin{table}[t]
+    \caption{Paired Test Qini Differences, T-Learner Minus Comparator}
+    \label{tab:qini}
+    \centering
+    \small
+    \begin{tabular}{llrr}
+        \toprule
+        Campaign & Comparator & Difference & 95\% CI \\
+        \midrule
+        Men's & History & 0.0445 & [0.0091, 0.0832] \\
+        Men's & Random & 0.0145 & [$-0.0177$, 0.0492] \\
+        Women's & History & $-0.0068$ & [$-0.0322$, 0.0184] \\
+        Women's & Random & 0.0757 & [0.0381, 0.1132] \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{3pt}
+    \parbox{\columnwidth}{\footnotesize Intervals are pointwise paired bootstrap intervals, conditional on fitted models, without multiplicity adjustment. Positive values favor the T-Learner.}
+\end{table}
+
+\begin{figure*}[!tb]
+    \centering
+    \includegraphics[width=\textwidth]{fig06_qini_curves.pdf}
+    \caption{Held-out Qini curves against history and expected random targeting. The vertical axis is treatment-count-adjusted incremental visits, not the total effect of treating everyone selected. Shading is a pointwise bootstrap band for the fixed fitted model, not a simultaneous superiority band.}
+    \label{fig:qini}
+\end{figure*}
+
+Outcome-model ROC AUC values are 0.645, 0.619, and 0.613 for control, Men's, and Women's. Corresponding Brier scores are 0.0892, 0.1414, and 0.1248; log losses are 0.3166, 0.4525, and 0.4124. These diagnostics reveal imperfect outcome prediction, but neither establish nor replace causal-ranking assessment. Different arm prevalences also prevent simple cross-arm Brier comparisons. The reproducible notebook provides additional calibration plots comparing predicted and observed probabilities within assigned arms.
+
+\subsection{RQ3: Purchase History Reveals Model Disagreements}
+Men only and Women only describe prior product purchases; Both indicates purchases in both categories. There is no Neither group. Figure~\ref{fig:subgroups} compares matched test-sample predictions and observed effects.
+
+For Men's, observed effects are 4.79 pp (Men only), 9.21 pp (Women only), and 11.53 pp (Both). Predicted means are 7.11, 6.51, and 15.19 pp. The model reverses the observed ordering of the two single-category groups and overstates Both's point estimate. For Women's, observed effects are 0.55, 8.86, and 6.13 pp; predictions are 0.79, 6.86, and 10.48 pp. The low Men-only prediction is directionally compatible with observations, whose CI [$-1.43$, 2.55] includes zero, but Both's predicted effect exceeds its observed estimate.
+
+Direct contrasts support Women only having larger effects than Men only in both campaigns: differences are 4.43 and 8.30 pp, with Holm-adjusted $p=0.0177$ and $6.69\times10^{-8}$. Remaining contrasts are not supported at adjusted $\alpha=0.05$. Both has fewer observations and wider intervals; its large point estimate does not establish that it is best. These comparisons describe treatment-effect differences across pre-existing groups, not the causal effect of purchasing from a category.
+
+\begin{figure*}[!tb]
+    \centering
+    \includegraphics[width=\textwidth]{fig08_purchase_history.pdf}
+    \caption{RQ3, matched campaign--control test samples within purchase-history groups. Filled points and horizontal intervals show observed effects and Newcombe--Wilson 95\% CIs; hollow diamonds show mean predicted effects. Group labels represent merchandise purchase history, not gender. Between-group contrasts are evaluated separately.}
+    \label{fig:subgroups}
+\end{figure*}
+
+\section{Discussion and Limitations}
+The visual sequence separates three claims: email works on average, scores may distinguish effect groups, and predictions may agree with interpretable subgroup effects. The first claim is well supported here. Evidence for the second is stronger for Women's than Men's but does not yield a consistent baseline advantage. The third is only partly supported: subgroup plots expose discrepancies concealed by similar overall means.
+
+Targeting should be validated prospectively against the history rule before deployment. Visit is an intermediate outcome; sending costs, customer value, and profit margins are unavailable. Consequently, no profit-maximizing cutoff or optimal three-action policy is established. A negative score does not establish individual harm.
+
+Generalization is limited by one experiment from 2008 and a two-week horizon. Full-data summaries and purchase-history patterns were available during exploration; the analysis was not preregistered or fully blinded, despite separating test data from model selection. Customer identifiers are unavailable, preventing verification of whether repeated rows represent independent customers. Bootstrap intervals condition on fitted models; tier and ranking CIs are mainly exploratory and pointwise. There is no individual-effect ground truth or external validation. Future work should use new randomized data, assess stability across splits, and evaluate any revised learner or decision rule on genuinely new outcomes.
+
+\section{Conclusion}
+Both campaigns increase average visits, while the T-Learner shows uneven ranking evidence and subgroup discrepancies. The linked visual analyses support average campaign effectiveness, but do not establish consistent targeting superiority or accurate individual effects.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,43 @@
+{
+  "features": [
+    "recency",
+    "history",
+    "mens",
+    "womens",
+    "newbie",
+    "channel",
+    "zip_code"
+  ],
+  "transformed_features": [
+    "recency",
+    "history",
+    "mens",
+    "womens",
+    "newbie",
+    "channel_Multichannel",
+    "channel_Phone",
+    "channel_Web",
+    "zip_code_Rural",
+    "zip_code_Surburban",
+    "zip_code_Urban"
+  ],
+  "fit_row_counts": {
+    "No E-Mail": 17045,
+    "Mens E-Mail": 17045,
+    "Womens E-Mail": 17110
+  },
+  "parameters": {
+    "max_depth": 6,
+    "min_samples_leaf": 50
+  },
+  "n_estimators_per_arm": 300,
+  "outcome": "visit",
+  "arm_order": [
+    "No E-Mail",
+    "Mens E-Mail",
+    "Womens E-Mail"
+  ],
+  "prediction_units": "probability; multiply uplift by 100 for percentage points",
+  "unknown_categories": "OneHotEncoder handle_unknown=ignore; inspect out-of-domain inputs",
+  "source_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece"
+}

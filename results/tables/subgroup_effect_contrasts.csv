@@ -1,0 +1,7 @@
+﻿campaign,contrast,effect_difference,ci_low,ci_high,p_value,interpretation,p_holm_six_contrasts
+Mens E-Mail,Men only minus Women only,-0.04428067194734718,-0.07403817207396983,-0.014523171820724528,0.0035389243978651507,"Exploratory; CI is pointwise, Holm p adjusted across all six contrasts",0.017694621989325754
+Mens E-Mail,Men only minus Both,-0.0673940066238771,-0.12667534133805508,-0.008112671909699117,0.025865401270777633,"Exploratory; CI is pointwise, Holm p adjusted across all six contrasts",0.10346160508311053
+Mens E-Mail,Women only minus Both,-0.023113334676529915,-0.08220421858561267,0.035977549232552836,0.4432885337466743,"Exploratory; CI is pointwise, Holm p adjusted across all six contrasts",0.712546871723936
+Womens E-Mail,Men only minus Women only,-0.08301352098367118,-0.11149684299233235,-0.054530198975010005,1.1143129585286901e-08,"Exploratory; CI is pointwise, Holm p adjusted across all six contrasts",6.68587775117214e-08
+Womens E-Mail,Men only minus Both,-0.05570955075130114,-0.11351744400503766,0.002098342502435374,0.05891128092269829,"Exploratory; CI is pointwise, Holm p adjusted across all six contrasts",0.17673384276809487
+Womens E-Mail,Women only minus Both,0.027303970232370037,-0.030708393317425697,0.08531633378216577,0.356273435861968,"Exploratory; CI is pointwise, Holm p adjusted across all six contrasts",0.712546871723936

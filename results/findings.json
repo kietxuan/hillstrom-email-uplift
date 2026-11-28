@@ -1,0 +1,365 @@
+{
+  "title": "Heterogeneous Email Effects on Website Visits: Hillstrom Experiment",
+  "research_questions": [
+    {
+      "id": "RQ1",
+      "stage": "Explore",
+      "english": "How do website visit outcomes differ across the three randomized email groups?",
+      "sample": "full dataset",
+      "figure": "fig03_visit_effects"
+    },
+    {
+      "id": "RQ2",
+      "stage": "Apply and check",
+      "english": "Can a T-Learner identify customer groups with larger incremental visit effects on held-out data?",
+      "sample": "held-out treatment-control pairs grouped by predicted score",
+      "figure": "fig05_score_tiers"
+    },
+    {
+      "id": "RQ3",
+      "stage": "Explain",
+      "english": "How do predicted and observed email effects vary across purchase-history groups?",
+      "sample": "held-out treatment-control pairs grouped by pre-campaign purchase history",
+      "figure": "fig08_purchase_history"
+    }
+  ],
+  "sample_size": 64000,
+  "n_test": 12800,
+  "selected_hyperparameters": {
+    "max_depth": 6,
+    "min_samples_leaf": 50
+  },
+  "rq1_visit_effects": [
+    {
+      "campaign": "Mens E-Mail",
+      "outcome": "visit",
+      "n_treatment": 21307,
+      "n_control": 21306,
+      "effect": 0.0765895636515312,
+      "ci_low": 0.0699533080837315,
+      "ci_high": 0.0832267412741113,
+      "ci_method": "Newcombe-Wilson independent proportions 95% CI"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "outcome": "visit",
+      "n_treatment": 21387,
+      "n_control": 21306,
+      "effect": 0.0452331065870529,
+      "ci_low": 0.0388940953599881,
+      "ci_high": 0.0515743429622135,
+      "ci_method": "Newcombe-Wilson independent proportions 95% CI"
+    }
+  ],
+  "rq2_test_score_tiers": [
+    {
+      "campaign": "Mens E-Mail",
+      "tier": "Low",
+      "n_treatment": 1421,
+      "n_control": 1423,
+      "observed_uplift": 0.0676935615402533,
+      "ci_low": 0.0430700325145875,
+      "ci_high": 0.0923786137698058,
+      "mean_predicted_uplift": 0.0421248456468667,
+      "lower_score_tertile": 0.0606441764709986,
+      "upper_score_tertile": 0.0838117142682456,
+      "definition": "score-only test tertiles, no outcome-dependent cutoffs; ties kept together"
+    },
+    {
+      "campaign": "Mens E-Mail",
+      "tier": "Medium",
+      "n_treatment": 1396,
+      "n_control": 1442,
+      "observed_uplift": 0.0728741520254024,
+      "ci_low": 0.0493075953288908,
+      "ci_high": 0.0966320919207776,
+      "mean_predicted_uplift": 0.072627057487042,
+      "lower_score_tertile": 0.0606441764709986,
+      "upper_score_tertile": 0.0838117142682456,
+      "definition": "score-only test tertiles, no outcome-dependent cutoffs; ties kept together"
+    },
+    {
+      "campaign": "Mens E-Mail",
+      "tier": "High",
+      "n_treatment": 1445,
+      "n_control": 1396,
+      "observed_uplift": 0.0821571271353645,
+      "ci_low": 0.0546978455510389,
+      "ci_high": 0.1094870076346083,
+      "mean_predicted_uplift": 0.1158047764165611,
+      "lower_score_tertile": 0.0606441764709986,
+      "upper_score_tertile": 0.0838117142682456,
+      "definition": "score-only test tertiles, no outcome-dependent cutoffs; ties kept together"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "tier": "Low",
+      "n_treatment": 1405,
+      "n_control": 1441,
+      "observed_uplift": 0.0164925997910703,
+      "ci_low": -0.0077547972929353,
+      "ci_high": 0.0408124260778477,
+      "mean_predicted_uplift": -0.0064153006867042,
+      "lower_score_tertile": 0.0209562888662937,
+      "upper_score_tertile": 0.0668580327008111,
+      "definition": "score-only test tertiles, no outcome-dependent cutoffs; ties kept together"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "tier": "Medium",
+      "n_treatment": 1420,
+      "n_control": 1426,
+      "observed_uplift": 0.0412510123856745,
+      "ci_low": 0.0176841201317718,
+      "ci_high": 0.0648942803400828,
+      "mean_predicted_uplift": 0.0460583610230454,
+      "lower_score_tertile": 0.0209562888662937,
+      "upper_score_tertile": 0.0668580327008111,
+      "definition": "score-only test tertiles, no outcome-dependent cutoffs; ties kept together"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "tier": "High",
+      "n_treatment": 1452,
+      "n_control": 1394,
+      "observed_uplift": 0.0872126113093897,
+      "ci_low": 0.0622224669908584,
+      "ci_high": 0.1121728025301606,
+      "mean_predicted_uplift": 0.0955114848836922,
+      "lower_score_tertile": 0.0209562888662937,
+      "upper_score_tertile": 0.0668580327008111,
+      "definition": "score-only test tertiles, no outcome-dependent cutoffs; ties kept together"
+    }
+  ],
+  "rq3_test_subgroups": [
+    {
+      "campaign": "Mens E-Mail",
+      "purchase_group": "Both",
+      "n_treatment": 450,
+      "n_control": 438,
+      "treatment_rate": 0.2933333333333333,
+      "control_rate": 0.1780821917808219,
+      "observed_uplift": 0.1152511415525114,
+      "ci_low": 0.0595507783998481,
+      "ci_high": 0.1699803260184066,
+      "mean_predicted_uplift": 0.1518971428761933,
+      "sample": "held-out test treatment-control pair",
+      "ci_method": "Newcombe-Wilson 95%"
+    },
+    {
+      "campaign": "Mens E-Mail",
+      "purchase_group": "Men only",
+      "n_treatment": 1903,
+      "n_control": 1941,
+      "treatment_rate": 0.1550183920126116,
+      "control_rate": 0.1071612570839773,
+      "observed_uplift": 0.0478571349286343,
+      "ci_low": 0.0265544538432961,
+      "ci_high": 0.0692175888869713,
+      "mean_predicted_uplift": 0.0711061115796927,
+      "sample": "held-out test treatment-control pair",
+      "ci_method": "Newcombe-Wilson 95%"
+    },
+    {
+      "campaign": "Mens E-Mail",
+      "purchase_group": "Women only",
+      "n_treatment": 1909,
+      "n_control": 1882,
+      "treatment_rate": 0.1702462022001047,
+      "control_rate": 0.0781083953241232,
+      "observed_uplift": 0.0921378068759815,
+      "ci_low": 0.0713708392254794,
+      "ci_high": 0.1129747862311643,
+      "mean_predicted_uplift": 0.0650760918440955,
+      "sample": "held-out test treatment-control pair",
+      "ci_method": "Newcombe-Wilson 95%"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "purchase_group": "Both",
+      "n_treatment": 422,
+      "n_control": 438,
+      "treatment_rate": 0.2393364928909952,
+      "control_rate": 0.1780821917808219,
+      "observed_uplift": 0.0612543011101733,
+      "ci_low": 0.0069314659965229,
+      "ci_high": 0.1154039162360854,
+      "mean_predicted_uplift": 0.1047562384756587,
+      "sample": "held-out test treatment-control pair",
+      "ci_method": "Newcombe-Wilson 95%"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "purchase_group": "Men only",
+      "n_treatment": 1881,
+      "n_control": 1941,
+      "treatment_rate": 0.1127060074428495,
+      "control_rate": 0.1071612570839773,
+      "observed_uplift": 0.0055447503588722,
+      "ci_low": -0.0143057857977236,
+      "ci_high": 0.0254558683831108,
+      "mean_predicted_uplift": 0.0078665204935925,
+      "sample": "held-out test treatment-control pair",
+      "ci_method": "Newcombe-Wilson 95%"
+    },
+    {
+      "campaign": "Womens E-Mail",
+      "purchase_group": "Women only",
+      "n_treatment": 1974,
+      "n_control": 1882,
+      "treatment_rate": 0.1666666666666666,
+      "control_rate": 0.0781083953241232,
+      "observed_uplift": 0.0885582713425433,
+      "ci_low": 0.0681049859404876,
+      "ci_high": 0.1090318085445923,
+      "mean_predicted_uplift": 0.068592746182738,
+      "sample": "held-out test treatment-control pair",
+      "ci_method": "Newcombe-Wilson 95%"
+    }
+  ],
+  "ranking_evaluation": {
+    "qini_metrics": [
+      {
+        "campaign": "Mens E-Mail",
+        "method": "T-Learner",
+        "n_pair": 8523,
+        "normalized_qini": 0.0145000254077031,
+        "ci_low": -0.0176638298211157,
+        "ci_high": 0.0492076829805567,
+        "bootstrap_repetitions": 2000,
+        "uncertainty": "95% percentile; paired arm-stratified; fitted model fixed"
+      },
+      {
+        "campaign": "Mens E-Mail",
+        "method": "History rule",
+        "n_pair": 8523,
+        "normalized_qini": -0.0300231522449759,
+        "ci_low": -0.0587444290089293,
+        "ci_high": -0.0042387826080449,
+        "bootstrap_repetitions": 2000,
+        "uncertainty": "95% percentile; paired arm-stratified; fitted model fixed"
+      },
+      {
+        "campaign": "Mens E-Mail",
+        "method": "Random targeting",
+        "n_pair": 8523,
+        "normalized_qini": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_repetitions": 2000,
+        "uncertainty": "95% percentile; paired arm-stratified; fitted model fixed"
+      },
+      {
+        "campaign": "Womens E-Mail",
+        "method": "T-Learner",
+        "n_pair": 8538,
+        "normalized_qini": 0.0757284740253885,
+        "ci_low": 0.0381189507113807,
+        "ci_high": 0.1132448423107626,
+        "bootstrap_repetitions": 2000,
+        "uncertainty": "95% percentile; paired arm-stratified; fitted model fixed"
+      },
+      {
+        "campaign": "Womens E-Mail",
+        "method": "History rule",
+        "n_pair": 8538,
+        "normalized_qini": 0.0825643809826022,
+        "ci_low": 0.0532932355450136,
+        "ci_high": 0.1106986263477948,
+        "bootstrap_repetitions": 2000,
+        "uncertainty": "95% percentile; paired arm-stratified; fitted model fixed"
+      },
+      {
+        "campaign": "Womens E-Mail",
+        "method": "Random targeting",
+        "n_pair": 8538,
+        "normalized_qini": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_repetitions": 2000,
+        "uncertainty": "95% percentile; paired arm-stratified; fitted model fixed"
+      }
+    ],
+    "paired_comparisons": [
+      {
+        "campaign": "Mens E-Mail",
+        "contrast": "T-Learner minus History rule",
+        "qini_difference": 0.0445231776526791,
+        "ci_low": 0.0090615080674329,
+        "ci_high": 0.0831761217614613,
+        "positive_difference_supported_95pct": true,
+        "interpretation": "pointwise exploratory CI; no multiplicity correction"
+      },
+      {
+        "campaign": "Mens E-Mail",
+        "contrast": "T-Learner minus Random targeting",
+        "qini_difference": 0.0145000254077031,
+        "ci_low": -0.0176638298211157,
+        "ci_high": 0.0492076829805567,
+        "positive_difference_supported_95pct": false,
+        "interpretation": "pointwise exploratory CI; no multiplicity correction"
+      },
+      {
+        "campaign": "Womens E-Mail",
+        "contrast": "T-Learner minus History rule",
+        "qini_difference": -0.0068359069572137,
+        "ci_low": -0.0322241506501125,
+        "ci_high": 0.0184453232592364,
+        "positive_difference_supported_95pct": false,
+        "interpretation": "pointwise exploratory CI; no multiplicity correction"
+      },
+      {
+        "campaign": "Womens E-Mail",
+        "contrast": "T-Learner minus Random targeting",
+        "qini_difference": 0.0757284740253885,
+        "ci_low": 0.0381189507113807,
+        "ci_high": 0.1132448423107626,
+        "positive_difference_supported_95pct": true,
+        "interpretation": "pointwise exploratory CI; no multiplicity correction"
+      }
+    ]
+  },
+  "outcome_diagnostics": [
+    {
+      "sample": "held-out test",
+      "arm": "No E-Mail",
+      "n": 4261,
+      "visit_rate": 0.1016193381835249,
+      "mean_predicted_probability": 0.1081231008497746,
+      "brier": 0.0892266596274038,
+      "log_loss": 0.3165620797623541,
+      "roc_auc": 0.6449665283881258
+    },
+    {
+      "sample": "held-out test",
+      "arm": "Mens E-Mail",
+      "n": 4262,
+      "visit_rate": 0.1764429845143125,
+      "mean_predicted_probability": 0.1850531985974652,
+      "brier": 0.1414039968846907,
+      "log_loss": 0.4525172255325615,
+      "roc_auc": 0.6188056919439898
+    },
+    {
+      "sample": "held-out test",
+      "arm": "Womens E-Mail",
+      "n": 4277,
+      "visit_rate": 0.1501052139350011,
+      "mean_predicted_probability": 0.1519555586612934,
+      "brier": 0.1248263891722974,
+      "log_loss": 0.4124266030724108,
+      "roc_auc": 0.6129866262153604
+    }
+  ],
+  "limitations": [
+    "Keep all source rows. Equal attribute/outcome rows are not proof of duplicate customers; there is no customer identifier.",
+    "Do not tune on test. Both campaigns share one hyperparameter configuration selected on validation.",
+    "Bootstrap uncertainty conditions on the fitted models; it does not include training/selection uncertainty.",
+    "Previously available full-data summaries and purchase-history patterns informed exploration; this study was not preregistered or fully blinded.",
+    "No profit or optimal multi-treatment policy claim is made from website visits.",
+    "One 2008 experiment with two-week follow-up; no external validation.",
+    "Score-tier patterns are descriptive, not proof of individual effects or baseline superiority.",
+    "Bootstrap intervals condition on fitted models and omit model-selection uncertainty.",
+    "No optimal three-action policy or profit claim."
+  ]
+}

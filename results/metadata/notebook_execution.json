@@ -1,0 +1,23 @@
+{
+  "notebooks": [
+    {
+      "notebook": "notebooks/01_analysis.ipynb",
+      "code_cells_executed": 17,
+      "rich_outputs": 45,
+      "errors": 0,
+      "elapsed_seconds": 18.22,
+      "execution_engine": "IPython run_cell + capture_output; history disabled, in-memory",
+      "vscode_ui_executed": false
+    },
+    {
+      "notebook": "notebooks/02_additional_results.ipynb",
+      "code_cells_executed": 3,
+      "rich_outputs": 9,
+      "errors": 0,
+      "elapsed_seconds": 0.06,
+      "execution_engine": "IPython run_cell + capture_output; history disabled, in-memory",
+      "vscode_ui_executed": false
+    }
+  ],
+  "errors": 0
+}

@@ -1,0 +1,10 @@
+﻿segment,n,visits,conversions,split
+Mens E-Mail,12784,2396,158,train
+No E-Mail,12784,1389,63,train
+Womens E-Mail,12832,1955,118,train
+Mens E-Mail,4261,746,54,validation
+No E-Mail,4261,440,25,validation
+Womens E-Mail,4278,641,33,validation
+Mens E-Mail,4262,752,55,test
+No E-Mail,4261,433,34,test
+Womens E-Mail,4277,642,38,test

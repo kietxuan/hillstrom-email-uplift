@@ -1,0 +1,43 @@
+{
+  "description": "Numerical analysis artifacts retained during submission reorganization, configuration-validation corrections and documentation updates. The supported methodological choices and numerical calculations are unchanged.",
+  "original_analysis_input_fingerprint": "ec722289d82e417ba55c8280dc5f22197b9b564dce374fffe51f75b55c40433f",
+  "source_path": "data/raw/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv",
+  "source_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+  "preserved_artifact_hashes": {
+    "results/models/model_metadata.json": "e06222d1db2b86d19c6e013bf06824c79beff6ebca9908d7e1cdf6f4942cef98",
+    "results/models/tlearner_random_forest.joblib": "31afb019e6794b12f4b8156e60548b6a65f74215f16fece92eefe38e367dd089",
+    "results/predictions/split_assignments.csv": "bb6a8f2a58cab0af815df1621e537aeec05c49a27841a09c2808b6cd97522887",
+    "results/predictions/test_predictions.csv": "8b9c2b8be36c6043c33a9108df88c42a28fb0a1ba5f30a832c61e7e1e743ff55",
+    "results/tables/average_effects.csv": "5c0df5128453299ff65737d06e036ffc01c8ee1da4839be056ebd7addd0a8a2c",
+    "results/tables/campaign_summary.csv": "06c31e313e884c6ec12e2ed4907ce85859b1f27706df0fb324453e9979e48e3e",
+    "results/tables/covariate_balance.csv": "858be401ed88122b963d2de9d03dcee617a61b457910724b9dc5c40bb61f9d66",
+    "results/tables/data_audit.csv": "7bee81cb1fdea93e724565fcab51c0e8362a667b5b010d9c7902846170c39a27",
+    "results/tables/data_dictionary.csv": "effdff5449ddb5ad84bdc50b2fddc92229ed36c54fce694f1cf1ee05a6438c71",
+    "results/tables/duplicate_audit.csv": "8e9c40a6c6040f45f3a64d64646d2247b881c646dd6866e84e6dbc6208f25a96",
+    "results/tables/group_counts.csv": "5d7901ba3fcd502ca07d92bfd5419e7f13688fbaead9f7437dc58c2ef4d9481a",
+    "results/tables/numeric_summary.csv": "a41bc2a075a6f80da9074c750b3470c3d67f4d3d0275ff33d830f7b98e56e77a",
+    "results/tables/predicted_uplift_summary.csv": "168a6fa137080705d7813497e549cd25c2eead1d305c177c8b3d50d5bd652d69",
+    "results/tables/profile_overlap_audit.csv": "aaa631ded5d2006ac5835a4809feda6ee2b93f1798620284ecc13dce5f6bb450",
+    "results/tables/purchase_group_counts.csv": "8c491f15e2929f9035040fb47e4b99b8e9f155f1cca28e5d05227590d08cdbb6",
+    "results/tables/qini_bootstrap_draws.csv": "52867c37dd478e2028e4c838da89f9397662bb83ed817c41a064115b4117a80a",
+    "results/tables/qini_curves.csv": "6e61748a22c8a55aeb696e54a8037ab911ae2676ee0c25200cac7abadb7543d3",
+    "results/tables/qini_metrics.csv": "5046e731a6cccb5abeda651f9a0acc5ed7d770e50c22279e77b6fbd73fe51d8f",
+    "results/tables/qini_paired_differences.csv": "328a7b3e4f69f7ce131ec4308d22208136f6d947a699813f8eb3398632ab9ef1",
+    "results/tables/score_tier_uplift.csv": "44cc0c2bf27b1d9af3a78c197da6eed6be44393b4149b94efb01f46ccbf0a616",
+    "results/tables/split_counts.csv": "61d67ca72dc5ee106232b5bb7b56882cf537b856dc5b166d497a3a50d9b0fd5e",
+    "results/tables/split_event_counts.csv": "040312f238773382b7ea001898a2daf86d7d95e92cba7fee58c64eb01cfa0110",
+    "results/tables/subgroup_effect_contrasts.csv": "2e0596523f91aa9e6466b6cebaa66a32aadaffda44d4a1fe2d65a465dd3d90c3",
+    "results/tables/subgroup_uplift.csv": "5c8ed3a17adadd90903a31e625a6d3613eaabbd65cfbae31831c671c27b34049",
+    "results/tables/test_outcome_diagnostics.csv": "aa22e1ff8d6ad54e318ced43e826037423d93c4d3266c3cb58e5d60080ec0778",
+    "results/tables/top_fraction_uplift.csv": "29cd131b4f36db6b918a2da71e71f0ed050a8a1aefc765409aa232fa7ffc051e",
+    "results/tables/validation_outcome_diagnostics.csv": "0263175b08e2865010d9cd46448065753449ed5cabd5cf5afbe482cdbf6c53e4",
+    "results/tables/validation_tuning.csv": "8a1c61aba24c4309f062e13da84e1d0237c06f7f87a5fbc7dcd176505c8cbcf2"
+  },
+  "language_update": {
+    "scope": "English presentation and metadata only; numerical calculations are unchanged. Personal names retain their original spelling.",
+    "previous_input_fingerprint": "5036d340ec43bf38906756dabf74313994f4e5050ceb97a3e6d6f13b6b8346b3",
+    "preserved_result_artifacts": 29,
+    "study_guide_sha256": "9e0119ab961c08d1a7b0cc64d60fed542bb1e115917e54eb9fa7ffd4c089770b",
+    "study_guide_status": "Vietnamese study guide retained without modification; its version identifier refers to the pre-translation presentation."
+  }
+}

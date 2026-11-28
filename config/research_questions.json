@@ -1,0 +1,43 @@
+{
+  "title": "Heterogeneous Email Effects on Website Visits: Hillstrom Experiment",
+  "primary_outcome": "visit",
+  "research_questions": [
+    {
+      "id": "RQ1",
+      "stage": "Explore",
+      "english": "How do website visit outcomes differ across the three randomized email groups?",
+      "sample": "full dataset",
+      "figure": "fig03_visit_effects"
+    },
+    {
+      "id": "RQ2",
+      "stage": "Apply and check",
+      "english": "Can a T-Learner identify customer groups with larger incremental visit effects on held-out data?",
+      "sample": "held-out treatment-control pairs grouped by predicted score",
+      "figure": "fig05_score_tiers"
+    },
+    {
+      "id": "RQ3",
+      "stage": "Explain",
+      "english": "How do predicted and observed email effects vary across purchase-history groups?",
+      "sample": "held-out treatment-control pairs grouped by pre-campaign purchase history",
+      "figure": "fig08_purchase_history"
+    }
+  ],
+  "analysis_figures": [
+    "fig01_methodology",
+    "fig02_covariate_balance",
+    "fig03_visit_effects",
+    "fig04_predicted_uplift",
+    "fig05_score_tiers",
+    "fig06_qini_curves",
+    "fig07_outcome_calibration",
+    "fig08_purchase_history",
+    "fig09_purchase_history_heatmap"
+  ],
+  "additional_figures": [
+    "figS01_campaign_outcomes",
+    "figS02_average_outcome_effects",
+    "figS03_top_fraction_effects"
+  ]
+}

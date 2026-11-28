@@ -1,0 +1,2 @@
+﻿n_rows,exact_duplicate_rows_after_first,rows_retained,has_customer_id,decision
+64000,6562,64000,False,Retain; equal attribute/outcome rows do not establish duplicate customers

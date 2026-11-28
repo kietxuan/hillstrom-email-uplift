@@ -1,0 +1,13 @@
+﻿column,definition,role
+recency,Months since the last purchase before the experiment,feature
+history_segment,Binned dollars spent in the previous year; redundant with history,omitted derived feature
+history,Dollars spent in the previous year,feature
+mens,Purchased men's merchandise in previous year; not gender,feature
+womens,Purchased women's merchandise in previous year; not gender,feature
+zip_code,Area class Urban/Suburban/Rural; source spells Surburban,feature
+newbie,New customer within the previous twelve months,feature
+channel,Purchase channel in the previous year,feature
+segment,Randomized email assignment,treatment
+visit,Visited website within the two-week follow-up,primary outcome
+conversion,Purchased within the two-week follow-up,secondary outcome
+spend,"Dollars spent within the two-week follow-up, including zero",secondary outcome

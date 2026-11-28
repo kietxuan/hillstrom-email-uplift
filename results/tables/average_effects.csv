@@ -1,0 +1,7 @@
+﻿campaign,outcome,n_treatment,n_control,effect,ci_low,ci_high,ci_method
+Mens E-Mail,visit,21307,21306,0.07658956365153125,0.06995330808373154,0.08322674127411137,Newcombe-Wilson independent proportions 95% CI
+Mens E-Mail,conversion,21307,21306,0.006805006519615695,0.005014344671481533,0.008640723396917826,Newcombe-Wilson independent proportions 95% CI
+Mens E-Mail,spend,21307,21306,0.7698271558945368,0.4946504287965311,1.0615984017857185,arm-stratified percentile bootstrap (2000)
+Womens E-Mail,visit,21387,21306,0.045233106587052985,0.03889409535998813,0.051574342962213596,Newcombe-Wilson independent proportions 95% CI
+Womens E-Mail,conversion,21387,21306,0.003111057511085258,0.0015016571318770087,0.00474547131367293,Newcombe-Wilson independent proportions 95% CI
+Womens E-Mail,spend,21387,21306,0.4244122159365967,0.17680706035916396,0.670963516053021,arm-stratified percentile bootstrap (2000)

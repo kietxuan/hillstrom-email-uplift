@@ -1,0 +1,7 @@
+﻿campaign,method,n_pair,normalized_qini,ci_low,ci_high,bootstrap_repetitions,uncertainty
+Mens E-Mail,T-Learner,8523,0.014500025407703176,-0.017663829821115733,0.04920768298055671,2000,95% percentile; paired arm-stratified; fitted model fixed
+Mens E-Mail,History rule,8523,-0.03002315224497598,-0.05874442900892932,-0.004238782608044903,2000,95% percentile; paired arm-stratified; fitted model fixed
+Mens E-Mail,Random targeting,8523,0.0,0.0,0.0,2000,95% percentile; paired arm-stratified; fitted model fixed
+Womens E-Mail,T-Learner,8538,0.07572847402538854,0.038118950711380786,0.11324484231076268,2000,95% percentile; paired arm-stratified; fitted model fixed
+Womens E-Mail,History rule,8538,0.08256438098260227,0.05329323554501362,0.11069862634779486,2000,95% percentile; paired arm-stratified; fitted model fixed
+Womens E-Mail,Random targeting,8538,0.0,0.0,0.0,2000,95% percentile; paired arm-stratified; fitted model fixed

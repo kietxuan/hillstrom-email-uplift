@@ -1,0 +1,35 @@
+[
+  {
+    "event": "analysis_started",
+    "utc": "2026-11-26T09:21:09.889357+00:00",
+    "input_fingerprint": "ec722289d82e417ba55c8280dc5f22197b9b564dce374fffe51f75b55c40433f"
+  },
+  {
+    "event": "split_fixed",
+    "utc": "2026-11-26T09:21:10.246305+00:00",
+    "n_train": 38400,
+    "n_validation": 12800,
+    "n_test": 12800
+  },
+  {
+    "event": "model_configuration_locked",
+    "utc": "2026-11-26T09:21:23.437453+00:00",
+    "selected_hyperparameters": {
+      "max_depth": 6,
+      "min_samples_leaf": 50
+    }
+  },
+  {
+    "event": "final_test_scoring_started",
+    "utc": "2026-11-26T09:21:26.074757+00:00"
+  },
+  {
+    "event": "final_test_evaluation_completed",
+    "utc": "2026-11-26T09:21:50.084824+00:00"
+  },
+  {
+    "event": "analysis_completed",
+    "utc": "2026-11-26T09:21:55.216753+00:00",
+    "elapsed_seconds": 45.33
+  }
+]

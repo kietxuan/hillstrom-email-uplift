@@ -1,0 +1,5 @@
+﻿campaign,contrast,qini_difference,ci_low,ci_high,positive_difference_supported_95pct,interpretation
+Mens E-Mail,T-Learner minus History rule,0.04452317765267916,0.009061508067432951,0.08317612176146139,True,pointwise exploratory CI; no multiplicity correction
+Mens E-Mail,T-Learner minus Random targeting,0.014500025407703176,-0.017663829821115733,0.04920768298055671,False,pointwise exploratory CI; no multiplicity correction
+Womens E-Mail,T-Learner minus History rule,-0.006835906957213728,-0.03222415065011251,0.018445323259236437,False,pointwise exploratory CI; no multiplicity correction
+Womens E-Mail,T-Learner minus Random targeting,0.07572847402538854,0.038118950711380786,0.11324484231076268,True,pointwise exploratory CI; no multiplicity correction

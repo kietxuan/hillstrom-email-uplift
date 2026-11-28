@@ -1,0 +1,4 @@
+﻿split,n,profiles_also_in_train,interpretation
+train,38400,38400,Shared attribute profiles are not established shared customers; no source customer ID
+validation,12800,1667,Shared attribute profiles are not established shared customers; no source customer ID
+test,12800,1601,Shared attribute profiles are not established shared customers; no source customer ID

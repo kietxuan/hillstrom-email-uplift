@@ -1,0 +1,10 @@
+﻿split,segment,n
+test,Mens E-Mail,4262
+test,No E-Mail,4261
+test,Womens E-Mail,4277
+train,Mens E-Mail,12784
+train,No E-Mail,12784
+train,Womens E-Mail,12832
+validation,Mens E-Mail,4261
+validation,No E-Mail,4261
+validation,Womens E-Mail,4278
