@@ -62,17 +62,21 @@ The three-arm extension shares one control model across two T-Learner comparison
 \widehat\mu_t(x)&=\widehat P(Y=1\mid X=x,T=t),\\
 \widehat\tau_t(x)&=\widehat\mu_t(x)-\widehat\mu_0(x),\quad t\in\{m,w\}.
 \end{align}
-Each response model learns only from its own randomized arm. During inference, the same feature vector passes through all three fitted models (Fig.~\ref{fig:method}). For a hypothetical customer, probabilities $(0.12,0.23,0.17)$ imply predicted effects of 11 and 5 percentage points (pp). These illustrate model arithmetic, not observed individual effects. An effect of 0.05 means 5 pp, rather than a relative increase of 5\%.
+Each response model learns only from its own randomized arm. During inference, the same feature vector passes through all three fitted models (Fig.~\ref{fig:method}). For illustrative customer B, probabilities $(0.10,0.30,0.18)$ imply predicted effects of 20 and 8 percentage points (pp). These illustrate model arithmetic, not observed individual effects. An effect of 0.05 means 5 pp, rather than a relative increase of 5\%.
+
+For contrast, illustrative customer A has control and Men's probabilities 0.78 and 0.80: higher response but only 2 pp uplift. Ranking response and ranking incremental effects can therefore prioritize different customers. For one customer, subtracting the same control probability preserves the ordering of actions when costs and constraints are absent. This study evaluates campaign-specific rankings, not an optimal three-action policy.
 
 \begin{figure*}[!tb]
     \centering
     \includegraphics[width=0.94\textwidth]{fig01_methodology.pdf}
-    \caption{T-Learner training and inference. Three arm-specific Random Forests share an encoder. After validation selection, all models are refitted on 80\% development data. At inference, the same customer's pre-campaign features are scored under every arm before campaign--control subtraction.}
+    \caption{T-Learner training and inference. Separate arm data train three Random Forests. At prediction time, the same pre-campaign features enter all models before subtraction. Customer B's probabilities are illustrative, not experimental observations. Settings use validation; final fitting uses 80\% development data and evaluation uses 20\% test.}
     \label{fig:method}
 \end{figure*}
 
 \subsection{Preprocessing, Selection, and Final Fit}
 An arm-stratified split assigns 38,400 rows to training, 12,800 to validation, and 12,800 to testing. The base seed is 42. Channel and area category are one-hot encoded; five numerical/binary inputs pass through unchanged, producing 11 encoded columns. The encoder is fitted on training data during selection and on development data during the final refit. Numerical standardization is unnecessary for tree thresholds.
+
+A decision tree maps features through threshold splits to a leaf; its bootstrap-weighted positive-class proportion estimates visit probability. A forest averages these probabilities across trees. For example, illustrative tree outputs 0.28, 0.30, and 0.32 average to 0.30. RF is the base learner inside the T-Learner, whose arm-specific training and subtraction produce effect estimates.
 
 Each arm uses a Random Forest classifier~\cite{sklearnrf} with 300 trees, Gini splits, bootstrap sampling, a feature-subsampling setting of 0.8, and no class reweighting. Depths $\{6,12\}$ and minimum leaf sizes $\{50,150,300\}$ define six candidates. One shared configuration maximizes mean normalized Qini across the two validation campaign--control pairs. Ties favor shallower trees and larger leaves. Depth 6 and minimum leaf size 50 are selected, with mean validation Qini 0.05336. The encoder and three forests are refitted on 51,200 development rows before scoring test data. Test outcomes do not select settings or targeting fractions.
 
@@ -88,9 +92,9 @@ Normalized Qini subtracts the random diagonal's area and divides by an outcome-b
 Ranking uncertainty uses 2,000 bootstrap replicates~\cite{efron1979}, resampling within each arm. Methods share each resampled pair, so their Qini differences have paired percentile CIs. The fitted model stays fixed: these intervals omit training and selection uncertainty. RQ3 compares mean predicted and observed effects in Men only, Women only, and Both purchase-history groups. Six direct subgroup contrasts use normal-approximation CIs and Holm-adjusted $p$-values~\cite{holm1979}. CIs remain pointwise. Brier score, log loss, receiver operating characteristic area (ROC AUC), and calibration assess outcome models only within their observed arms.
 
 \subsection{Visual Design and Reproducibility}
-Figures use consistent blue and purple campaign colors, gray for control/reference, aligned panels, and explicit units. Points and intervals show effect magnitude and uncertainty; dashed or hollow symbols distinguish predictions from observations. Shared scales support campaign comparisons. The diagram explains the technique; effect plots communicate findings; Qini curves check rankings while outcome diagnostics assess response probabilities.
+Figures use consistent blue and purple campaign colors, gray for control/reference, aligned panels, and explicit units. Points and intervals show effect magnitude and uncertainty; dashed or hollow symbols distinguish predictions from observations. Shared scales support campaign comparisons. The method diagram separates training from prediction and follows one illustrative customer through probabilities and subtraction. A separate worked notebook constructs Qini from observed counts, distinguishing toy examples from fitted-model estimates. Effect plots communicate findings; Qini curves check rankings while outcome diagnostics assess response probabilities.
 
-The Python implementation saves split assignments, configuration locks, predictions, tables, and SHA-256 manifests for inspection. Notebooks recompute key analyses and verify agreement with saved artifacts; the pipeline generates bootstrap estimates and figures. An isolated full run reproduced the numerical tables and predictions.
+The reproducible project is available at \url{https://github.com/kietxuan/hillstrom-email-uplift}. It includes source data, notebooks, fixed splits, model configurations, predictions, tables, and SHA-256 manifests. The pipeline computes bootstrap estimates and figures; notebooks verify saved results. An isolated run reproduced all numerical tables and predictions.
 
 \section{Results and Visual Evidence}
 \subsection{RQ1: Positive Average Visit Effects}
@@ -171,6 +175,7 @@ Generalization is limited by one experiment from 2008 and a two-week horizon. Fu
 Both campaigns increase average visits, while the T-Learner shows uneven ranking evidence and subgroup discrepancies. The linked visual analyses support average campaign effectiveness, but do not establish consistent targeting superiority or accurate individual effects.
 
 \bibliographystyle{IEEEtran}
+\IEEEtriggeratref{5}
 \bibliography{references}
 
 \end{document}

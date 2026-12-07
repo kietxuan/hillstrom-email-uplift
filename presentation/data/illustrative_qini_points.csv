@@ -1,0 +1,4 @@
+selected,fraction,n_treatment,n_control,visits_treatment,visits_control,gain
+4,0.3333333333333333,2,2,2,0,2.0
+8,0.6666666666666666,4,4,3,1,2.0
+12,1.0,6,6,3,2,1.0

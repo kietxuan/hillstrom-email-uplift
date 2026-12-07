@@ -1,0 +1,22 @@
+arm,node,feature,value,threshold,branch
+No Email,0,history,142.44,179.5199966430664,left (<=)
+No Email,1,zip_code_Rural,0.0,0.5,left (<=)
+No Email,2,newbie,0.0,0.5,left (<=)
+No Email,3,recency,10.0,2.5,right (>)
+No Email,11,history,142.44,103.81000137329102,right (>)
+No Email,15,history,142.44,115.38500213623047,right (>)
+No Email,17,LEAF,0.11159263271939328,,bootstrap-weighted probability; 574 distinct in-bag rows
+Men's Email,0,recency,10.0,4.5,right (>)
+Men's Email,52,newbie,0.0,0.5,left (<=)
+Men's Email,53,history,142.44,227.6500015258789,left (<=)
+Men's Email,54,zip_code_Rural,0.0,0.5,left (<=)
+Men's Email,55,recency,10.0,5.5,right (>)
+Men's Email,59,history,142.44,56.25,right (>)
+Men's Email,61,LEAF,0.1503623188405797,,bootstrap-weighted probability; 1044 distinct in-bag rows
+Women's Email,0,womens,0.0,0.5,left (<=)
+Women's Email,1,recency,10.0,2.5,right (>)
+Women's Email,17,history,142.44,226.75,left (<=)
+Women's Email,18,zip_code_Urban,0.0,0.5,left (<=)
+Women's Email,19,zip_code_Rural,0.0,0.5,left (<=)
+Women's Email,20,newbie,0.0,0.5,left (<=)
+Women's Email,21,LEAF,0.09481915933528837,,bootstrap-weighted probability; 643 distinct in-bag rows

@@ -1,0 +1,35 @@
+{
+  "row_id": 0,
+  "selection": "smallest held-out row_id, independent of outcomes and scores",
+  "features": {
+    "recency": 10,
+    "history": 142.44,
+    "mens": 1,
+    "womens": 0,
+    "newbie": 0,
+    "channel": "Phone",
+    "zip_code": "Surburban"
+  },
+  "encoded_features": {
+    "recency": 10.0,
+    "history": 142.44,
+    "mens": 1.0,
+    "womens": 0.0,
+    "newbie": 0.0,
+    "channel_Multichannel": 0.0,
+    "channel_Phone": 1.0,
+    "channel_Web": 0.0,
+    "zip_code_Rural": 0.0,
+    "zip_code_Surburban": 1.0,
+    "zip_code_Urban": 0.0
+  },
+  "predictions": {
+    "p_control": 0.08215453518045447,
+    "p_mens": 0.13386955307081908,
+    "p_womens": 0.09624994310174069,
+    "uplift_mens": 0.051715017890364604,
+    "uplift_womens": 0.014095407921286218
+  },
+  "trees_per_arm": 300,
+  "interpretation": "Fitted-model estimates, not observed individual treatment effects"
+}

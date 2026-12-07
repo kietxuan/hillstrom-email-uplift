@@ -7,3 +7,6 @@ Thumbs.db
 
 # Personal study material
 /study/
+
+# Local build and review files
+/tmp/
