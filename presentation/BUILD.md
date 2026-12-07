@@ -1,13 +1,13 @@
 # Teaching presentation
 
-The presentation contains **13 main slides (14 minutes 30 seconds target)** and **four Q&A appendices**. Visible slide text is English. Presenter notes and the personal study materials are Vietnamese.
+The presentation contains **15 main slides (14 minutes 30 seconds target)** and **four Q&A appendices**. Visible slide text is English. Presenter notes and the personal study materials are Vietnamese.
 
 The main talk introduces each technique through its definition, purpose, mechanism, and output. RF receives 95 seconds and T-Learner 130 seconds. RQ2 uses connected score-tier plots; RQ3 uses horizontal intervals for unordered purchase-history categories. Detailed tuning and uncertainty calculations stay in Q&A and the research notebooks.
 
-Editable Canva version: [Hillstrom Email Uplift, Concepts Explained](https://www.canva.com/d/PPvVBP3G6IyNBja). Earlier designs are preserved.
+Editable Canva version: [Hillstrom Email Uplift](https://www.canva.com/d/XllnGESJmuZHeUL). Earlier designs are preserved.
 
 - `hillstrom_15min.html`: self-contained offline presentation with keyboard-controlled reveals and a moving customer-ranking example. Open it in a browser. Right Arrow or Space advances one reveal; Left Arrow goes back; Home returns to the cover. No internet connection is required.
-- `Hillstrom_15min.pdf`: vector PDF, with each page showing its complete state. The cover includes a clickable GitHub source-code link. Finish the main talk at page 13, which contains only "Thank You For Listening". The offline HTML follows the same layout.
+- `Hillstrom_15min.pdf`: vector PDF, with each page showing its complete state. The cover includes a clickable GitHub source-code link. Page 2 states the problem and all three research questions. Page 14 summarizes conclusions and limitations. Finish the main talk at page 15, which contains only "Thank You For Listening". The offline HTML follows the same layout.
 - `canva_import.html`: static, annotated pages for editable Canva import, including presenter notes. Browser event handlers and reveal animation do not transfer through Canva's document import.
 - `slide_manifest.json`: page titles, timings, reveal counts, and presenter notes.
 - `slide_edits.json`: the copy and layout refinements shared by the Canva presentation and local exports, including the full research title and the plain closing slide.

@@ -36,27 +36,39 @@ TITLES = [
     "Qini: full campaign comparisons", "Model settings and uncertainty",
     "A real customer through the saved model", "Qini: the arithmetic behind one point",
 ]
-SECONDS = [25, 65, 50, 75, 60, 95, 130, 45, 70, 60, 70, 60, 65]
+SECONDS = [20, 50, 55, 50, 65, 60, 95, 130, 45, 60, 55, 65, 60, 55, 5]
+MAIN_SLIDES = 15
+SECTION_NOTES = {
+    "problem": "Trước khi đi vào dữ liệu, vấn đề của bài là gì? Khách hàng có thể tự truy cập website dù không nhận email. Vì vậy, ta muốn biết email tạo thêm bao nhiêu khả năng truy cập so với không gửi, và có nhóm nào hưởng lợi nhiều hơn không. Phần tăng thêm đó gọi là uplift. RQ là viết tắt của Research Question, nghĩa là câu hỏi nghiên cứu.\n\nEm đi theo ba câu hỏi liên kết: RQ1 kiểm tra tác động trung bình của email. RQ2 áp dụng T-Learner để tạo điểm uplift và kiểm tra nhóm điểm cao có tác động quan sát lớn hơn không. RQ3 đối chiếu dự đoán và quan sát trong các nhóm lịch sử mua để thấy chỗ mô hình khớp hoặc không khớp. Bài làm tập trung vào ước lượng và kiểm chứng bằng trực quan hóa.",
+    "conclusion": "Em tổng kết theo ba câu hỏi. RQ1 cho thấy cả hai email tăng lượt truy cập trung bình so với không gửi. RQ2 cho thấy mức hữu ích của điểm uplift khác theo chiến dịch; chưa có lợi thế nhất quán trước cả xếp hạng ngẫu nhiên và quy tắc lịch sử. RQ3 cho thấy dự đoán và tác động quan sát chỉ khớp một phần, có nhóm bị đảo thứ tự.\n\nBa giới hạn cần giữ lại: dữ liệu chỉ đến từ một thí nghiệm năm 2008, theo dõi truy cập hai tuần; ta không có nhãn tác động thật của từng người; và chưa đánh giá chi phí, lợi nhuận hay chính sách gửi tối ưu. Vì vậy, mô hình giúp đưa ra giả thuyết về mức hưởng lợi và cần được kiểm chứng. Các điểm dự đoán chưa đủ để khẳng định biết tác động thật của mỗi khách hàng. RF học xác suất, T-Learner lấy chênh lệch, còn biểu đồ giúp đối chiếu với bằng chứng.",
+    "thanks": "Em cảm ơn thầy/cô đã lắng nghe. Em xin trả lời các câu hỏi.",
+}
 
 
-def notes():
+def notes(slides):
     path = ROOT / "study/LOI_THUYET_TRINH_15_PHUT.md"
     if not path.exists():
         saved = json.loads((OUT / "slide_manifest.json").read_text(encoding="utf-8"))
-        return {s["number"]: s["notes"] for s in saved["slides"]}
-    source = path.read_text(encoding="utf-8")
-    result = {}
-    for match in re.finditer(r"<!-- slide:(\d+) -->\s*(.*?)\s*<!-- /slide -->", source, re.S):
-        result[int(match.group(1))] = match.group(2).strip()
-    if sorted(result) != list(range(1, 18)):
-        raise ValueError("Expected Vietnamese notes for every slide, including appendices.")
+        result = {s["number"]: s["notes"] for s in saved["slides"]}
+    else:
+        source = path.read_text(encoding="utf-8")
+        result = {int(m[1]): m[2].strip() for m in re.finditer(
+            r"<!-- slide:(\d+) -->\s*(.*?)\s*<!-- /slide -->", source, re.S)}
+    if sorted(result) == list(range(1, 18)):
+        # Migrate older 17-page notes once, preserving existing explanations.
+        result = {s.n: SECTION_NOTES[s.section] if s.section else
+                  SECTION_NOTES["thanks"] if s.original_number == 13 else result[s.original_number]
+                  for s in slides}
+    if sorted(result) != list(range(1, 20)):
+        raise ValueError("Expected Vietnamese notes for all 19 slides, including appendices.")
     return result
 
 
 class Slide:
-    def __init__(self, number, subtitle="", source="Hillstrom (2008). Saved project results."):
+    def __init__(self, number, subtitle="", source="Hillstrom (2008). Saved project results.", title=None, section=None):
         self.n, self.items = number, []
-        self.title, self.source = TITLES[number-1], source
+        self.original_number, self.section = (None if section else number), section
+        self.title, self.source = title or TITLES[number-1], source
         self.rect(0, 0, 1920, 1080, WHITE)
         self.text(80, 47, "HILLSTROM EMAIL UPLIFT" if number > 1 else "DATA VISUALIZATION / FINAL PROJECT", 22, GRAY)
         self.text(80, 105, self.title, 60, NAVY, bold=True)
@@ -430,7 +442,56 @@ def make_slides():
     s.takeaway("The score determines order. Observed visits and arm counts determine gain.")
     slides.append(s)
     apply_editorial_edits(slides)
+    slides = insert_required_sections(slides)
     return slides
+
+
+def insert_required_sections(slides):
+    problem = Slide(2, "Estimate the extra visits due to email, then check the estimates against data.",
+                    "Hillstrom (2008). Study scope: estimate and evaluate campaign effects, rather than optimize profit.",
+                    title="Problem and Research Questions", section="problem")
+    problem.items[1]["text"] = "PROBLEM AND RESEARCH PLAN"
+    problem.text(80, 300, "The problem", 36, bold=True)
+    problem.text(80, 380, "Some customers would visit even without an email.", 36, width=790)
+    problem.text(80, 510, "A high visit probability can hide a small email effect.", 34, width=790)
+    problem.text(80, 655, "Goal: estimate each email's extra effect and check which groups benefit more.",
+                 34, TEAL, width=790, bold=True)
+    problem.text(80, 815, "Uplift = extra visit probability due to email.", 28, GRAY, width=790)
+    problem.text(1030, 300, "Three linked research questions", 36, bold=True, width=810)
+    for y, label, question in [
+        (380, "RQ1 / Explore", "Do emails increase average website visits?"),
+        (550, "RQ2 / Evaluate", "Do higher uplift scores identify groups with larger observed effects?"),
+        (720, "RQ3 / Interpret", "How do predicted and observed effects vary across purchase-history groups?")]:
+        problem.text(1030, y, label, 31, TEAL, bold=True)
+        problem.text(1030, y+50, question, 30, width=790)
+    problem.takeaway("Study focus: estimate and visually evaluate email effects using a Random Forest T-Learner.")
+
+    conclusion = Slide(14, "What the experiment supports and where the evidence stops.",
+                       "Saved test results. Intervals condition on fitted models. No external validation.",
+                       title="Conclusion and Limitations", section="conclusion")
+    conclusion.items[1]["text"] = "CONCLUSION AND LIMITATIONS"
+    conclusion.text(80, 300, "Conclusions", 36, bold=True)
+    for y, label, finding in [
+        (385, "RQ1", "Both emails increase average website visits."),
+        (550, "RQ2", "Ranking performance varies by campaign and comparison method."),
+        (715, "RQ3", "Predicted and observed group effects only partly agree.")]:
+        conclusion.text(80, y, label, 30, TEAL, bold=True)
+        conclusion.text(80, y+45, finding, 32, width=790)
+    conclusion.text(1030, 300, "Limits of the evidence", 36, bold=True)
+    for y, label, limit in [
+        (385, "One experiment", "2008 data and website visits within two weeks."),
+        (550, "No individual-effect labels", "We cannot directly verify each person's true uplift."),
+        (715, "No validated optimal policy", "Costs and profit were not evaluated.")]:
+        conclusion.text(1030, y, label, 30, bold=True, width=790)
+        conclusion.text(1030, y+45, limit, 30, width=790)
+    conclusion.takeaway("The evidence supports average effects, but not a consistently better targeting rule.")
+    result = [slides[0], problem, *slides[1:12], conclusion, *slides[12:]]
+    for number, slide in enumerate(result, 1):
+        slide.n = number
+        for item in slide.items:
+            if item["kind"] == "text" and item["x"] == 1770 and item["y"] == 1025:
+                item["text"] = f"{number:02d} / {MAIN_SLIDES}" if number <= MAIN_SLIDES else f"{number:02d} / Q&A"
+    return result
 
 
 def apply_editorial_edits(slides):
@@ -595,16 +656,17 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--pdf", action="store_true", help="Also export vector PDF using reportlab")
     args=parser.parse_args()
-    slides=make_slides(); speakers=notes()
+    slides=make_slides(); speakers=notes(slides)
     write_html(slides, speakers)
     (OUT / "slide_manifest.json").write_text(json.dumps({
-        "main_slides": 13, "appendix_slides": 4, "target_seconds": sum(SECONDS),
+        "main_slides": MAIN_SLIDES, "appendix_slides": 4, "target_seconds": sum(SECONDS),
         "canva_animation": "Static editable pages; offline HTML implements step reveals",
-        "slides": [{"number": s.n, "title": s.title, "seconds": SECONDS[s.n-1] if s.n<=13 else None,
+        "slides": [{"number": s.n, "title": s.title, "seconds": SECONDS[s.n-1] if s.n<=MAIN_SLIDES else None,
+                    "source_number": s.original_number, "section": s.section,
                     "reveal_steps": max(d["step"] for d in s.items)+1, "notes": speakers[s.n]} for s in slides]
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.pdf: export_pdf(slides)
-    print(f"Built {len(slides)} slides: 13 main ({sum(SECONDS)} seconds) + 4 Q&A appendices.")
+    print(f"Built {len(slides)} slides: {MAIN_SLIDES} main ({sum(SECONDS)} seconds) + 4 Q&A appendices.")
 
 
 if __name__ == "__main__": main()

@@ -32,7 +32,7 @@ results/
 
 Start with the [main notebook](notebooks/01_analysis.ipynb) for the complete analysis. The [additional-results notebook](notebooks/02_additional_results.ipynb) covers `conversion`, `spend`, and predefined targeting fractions. Both notebooks include tables, figures, and interpretations. The [method walkthrough](notebooks/03_method_walkthrough.ipynb) explains RF probabilities, T-Learner subtraction, and Qini with clearly labeled illustrative examples and one actual saved-model case; it does not refit the model.
 
-The [15-minute presentation](presentation/hillstrom_15min.html) runs offline with keyboard-controlled step reveals. Its [PDF version](presentation/Hillstrom_15min.pdf) contains 13 main slides and four Q&A appendices. [Presentation build instructions](presentation/BUILD.md) describe the editable Canva source and teaching figures.
+The [15-minute presentation](presentation/hillstrom_15min.html) runs offline with keyboard-controlled step reveals. Its [PDF version](presentation/Hillstrom_15min.pdf) contains 15 main slides and four Q&A appendices, including a problem and research-question overview and an explicit conclusion with limitations. [Presentation build instructions](presentation/BUILD.md) describe the editable Canva source and teaching figures.
 
 ## Reproduction
 
