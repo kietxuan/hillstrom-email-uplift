@@ -6,7 +6,7 @@
   "slides": [
     {
       "number": 1,
-      "title": "Who Benefits from Email?",
+      "title": "Visual Evaluation of Heterogeneous Email Effects\nUsing a Random Forest T-Learner",
       "seconds": 25,
       "reveal_steps": 1,
       "notes": "Em xin trình bày project về tác động của email đến lượt truy cập website. Bài toán là phân biệt người vốn đã dễ truy cập với người được email làm tăng khả năng truy cập. Em sẽ đi từ dữ liệu đến cách RF và T-Learner hoạt động, rồi dùng ba câu hỏi nghiên cứu để kiểm tra và diễn giải các ước lượng đó."
@@ -90,7 +90,7 @@
     },
     {
       "number": 13,
-      "title": "Thank you for listening",
+      "title": "Thank You For Listening",
       "seconds": 65,
       "reveal_steps": 1,
       "notes": "Em kết lại bằng vai trò của từng phần. Uplift là mức tăng thêm so với không gửi. RF học xác suất truy cập từ đặc điểm khách hàng. T-Learner học riêng theo từng điều kiện rồi lấy hiệu để tạo điểm uplift. Các điểm này dùng để xếp hạng và tạo nhóm; trực quan hóa giúp kiểm tra những dự đoán đó bằng kết quả quan sát.\n\nBa RQs cho thấy email có tác động trung bình dương, mức phân nhóm khác theo chiến dịch, và dự đoán chỉ khớp một phần với lịch sử mua. Kết quả chưa cho thấy mô hình vượt các cách so sánh một cách nhất quán.\n\nGiới hạn chính là một thí nghiệm năm 2008 với outcome hai tuần, không có nhãn tác động cá nhân hay đủ thông tin để tối ưu lợi nhuận. Điều cần giữ lại là cơ chế của kỹ thuật và cách kiểm chứng: mô hình đưa ra ước lượng, còn dữ liệu đánh giá quyết định ta được phép kết luận đến đâu. Em xin kết thúc phần trình bày."

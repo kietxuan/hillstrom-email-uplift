@@ -436,7 +436,8 @@ def make_slides():
 def apply_editorial_edits(slides):
     """Keep the local exports consistent with the copy edits made in Canva."""
     normalize = lambda text: re.sub(r"\s+", " ", text).strip()
-    edits = json.loads((OUT / "slide_edits.json").read_text(encoding="utf-8"))["slides"]
+    editorial = json.loads((OUT / "slide_edits.json").read_text(encoding="utf-8"))
+    edits = editorial["slides"]
     for edit in edits:
         slide = slides[edit["page"]-1]
         matches = [item for item in slide.items
@@ -453,9 +454,14 @@ def apply_editorial_edits(slides):
         if item["text"] == slide.title:
             slide.title = edit["text"]
         item["text"] = edit["text"]
-        for key in ("x", "y", "width", "size", "color", "link", "bold"):
+        for key in ("x", "y", "width", "size", "color", "link", "bold", "align"):
             if key in edit:
                 item[key] = edit[key]
+    if editorial.get("thank_you_only"):
+        closing = slides[12]
+        closing.items = [next(item for item in closing.items if item["kind"] == "rect"),
+                         next(item for item in closing.items
+                              if item["kind"] == "text" and item["text"] == closing.title)]
 
 
 def item_html(d):
@@ -533,7 +539,7 @@ def export_pdf(slides):
     pdfmetrics.registerFont(TTFont("Arial", "C:/Windows/Fonts/arial.ttf"))
     pdfmetrics.registerFont(TTFont("Arial-Bold", "C:/Windows/Fonts/arialbd.ttf"))
     pdf = canvas.Canvas(str(OUT / "Hillstrom_15min.pdf"), pagesize=(1440, 810))
-    pdf.setTitle("Hillstrom Email Uplift: Understanding a Random Forest T-Learner")
+    pdf.setTitle("Visual Evaluation of Heterogeneous Email Effects Using a Random Forest T-Learner")
     pdf.setAuthor("Nguyễn Xuân Kiệt")
     for s in slides:
         pdf.saveState(); pdf.scale(.75, .75)

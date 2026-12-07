@@ -1,13 +1,14 @@
 {
   "description": "Editorial and layout refinements applied to the existing Canva presentation. Scientific exhibits and values are unchanged.",
+  "thank_you_only": true,
   "slides": [
     {
       "page": 1,
       "old": "Who benefits from an email?",
-      "text": "Who Benefits from Email?",
+      "text": "Visual Evaluation of Heterogeneous Email Effects\nUsing a Random Forest T-Learner",
       "width": 1760,
-      "y": 190,
-      "size": 76
+      "y": 180,
+      "size": 62
     },
     {
       "page": 2,
@@ -144,9 +145,11 @@
     {
       "page": 13,
       "old": "What the experiment and model teach us",
-      "text": "Thank you for listening",
+      "text": "Thank You For Listening",
       "width": 1760,
-      "size": 68
+      "size": 96,
+      "y": 481,
+      "align": "center"
     },
     {
       "page": 13,
@@ -205,16 +208,16 @@
     {
       "page": 1,
       "old": "Visual evaluation of a Random Forest T-Learner",
-      "text": "Visual Evaluation of Email Uplift",
-      "y": 320,
-      "size": 42,
+      "text": "The Hillstrom randomized email experiment",
+      "y": 400,
+      "size": 36,
       "width": 1700
     },
     {
       "page": 1,
       "old": "Estimating the extra visits an email may create",
-      "text": "A Random Forest T-Learner on the Hillstrom experiment",
-      "y": 410,
+      "text": "Who benefits more from an email?",
+      "y": 485,
       "size": 32,
       "color": "#727B86",
       "width": 1700
