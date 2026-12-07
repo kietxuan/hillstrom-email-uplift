@@ -6,119 +6,119 @@
   "slides": [
     {
       "number": 1,
-      "title": "Who benefits from an email?",
+      "title": "Who Benefits from Email?",
       "seconds": 25,
       "reveal_steps": 1,
       "notes": "Em xin trình bày project về tác động của email đến lượt truy cập website. Bài toán là phân biệt người vốn đã dễ truy cập với người được email làm tăng khả năng truy cập. Em sẽ đi từ dữ liệu đến cách RF và T-Learner hoạt động, rồi dùng ba câu hỏi nghiên cứu để kiểm tra và diễn giải các ước lượng đó."
     },
     {
       "number": 2,
-      "title": "One customer, one observed outcome",
+      "title": "The experiment: three randomized groups",
       "seconds": 65,
       "reveal_steps": 2,
       "notes": "Dữ liệu Hillstrom gồm 64.000 khách hàng từng mua trong 12 tháng trước. Họ được phân ngẫu nhiên vào ba nhóm: không nhận email, nhận email quảng bá sản phẩm nam, hoặc nhận email quảng bá sản phẩm nữ. Tên email nói về sản phẩm, không phải giới tính người nhận.\n\nKết quả, còn gọi là outcome, là có truy cập website trong hai tuần sau chiến dịch hay không. Số 1 là có, số 0 là không. Nhóm không gửi là nhóm đối chứng: nó cho biết khách hàng có thể tự truy cập ở mức nào khi không có email.\n\nMỗi khách hàng chỉ thực sự trải qua một phương án. Ví dụ người này nhận Men's Email và truy cập. Hai phương án kia là không quan sát được, chứ không phải kết quả bằng 0. Vì thế, ta cần ước lượng sự khác biệt giữa các phương án từ những nhóm khách hàng có thể so sánh. Phân nhóm ngẫu nhiên tạo cơ sở cho sự so sánh đó trong thí nghiệm."
     },
     {
       "number": 3,
-      "title": "RQ1: Emails increase average visits",
+      "title": "RQ1: Do emails increase average visits?",
       "seconds": 50,
       "reveal_steps": 2,
       "notes": "RQ1 hỏi email có làm tăng lượt truy cập trung bình không. Trước khi xây mô hình, em so sánh ba nhóm trong toàn bộ thí nghiệm. Tỷ lệ truy cập là 10,62% khi không gửi, 18,28% với Men's và 15,14% với Women's Email.\n\nTrừ tỷ lệ không gửi, mức tăng lần lượt là 7,66 và 4,52 điểm phần trăm. Điểm phần trăm là chênh lệch giữa hai tỷ lệ. Hai khoảng tin cậy 95% đều trên 0, hỗ trợ tác động trung bình dương trong thí nghiệm.\n\nNhưng trung bình chưa cho biết mọi khách hàng hưởng lợi giống nhau không. Điều đó dẫn đến RQ2: có thể nhận diện nhóm có mức tăng lớn hơn không?"
     },
     {
       "number": 4,
-      "title": "Uplift: the extra effect of an email",
+      "title": "Uplift measures the extra effect of email",
       "seconds": 75,
       "reveal_steps": 3,
       "notes": "Uplift nghĩa là phần thay đổi tăng thêm khi có can thiệp so với khi không có can thiệp. Trong bài này, đó là mức tăng xác suất truy cập khi gửi một loại email so với không gửi.\n\nVì sao cần đại lượng này? Nhìn hai khách hàng giả định: sau khi gửi Men's Email, A có xác suất truy cập 80%, B là 30%. Nếu chỉ dự đoán ai dễ truy cập, ta sẽ chọn A.\n\nBây giờ nhìn phương án không gửi. A vốn đã có 78%, còn B có 10%. Phần tăng thêm của A chỉ là 2 điểm phần trăm, còn B là 20. Nếu ưu tiên người có khả năng thay đổi nhiều hơn nhờ email, B đứng trước A.\n\nVì vậy, uplift giúp chuyển câu hỏi từ ai dễ truy cập sang ai có mức tăng thêm lớn hơn. Đây là ví dụ minh họa ý nghĩa và cách ưu tiên giữa khách hàng. Các con số không phải kết quả thật của hai người, và project chưa tính một mức chi phí gửi tối ưu."
     },
     {
       "number": 5,
-      "title": "Preprocessing: prepare the model inputs",
+      "title": "Preprocessing: prepare customer features",
       "seconds": 60,
       "reveal_steps": 3,
       "notes": "Preprocessing là chuẩn bị dữ liệu thành đầu vào mà mô hình sử dụng được. Mục đích là biểu diễn thông tin khách hàng bằng số và bảo đảm không cho mô hình nhìn thấy tương lai.\n\nEm dùng bảy thông tin trước chiến dịch. Các biến số hoặc 0/1 giữ nguyên. Kênh mua và khu vực là tên loại, nên em dùng one-hot encoding: tạo một cột 0/1 cho mỗi giá trị có thể có. Ví dụ Web trở thành Web bằng 1, Phone và Multichannel bằng 0. Sau mã hóa, bảy đặc trưng thành 11 cột số.\n\nDữ liệu không có giá trị thiếu nên không cần điền khuyết. Visit, conversion và spend là kết quả sau chiến dịch, vì vậy không đi vào bộ đặc trưng, ký hiệu X. Việc loại chúng giúp tránh rò rỉ thông tin, tức vô tình dùng kết quả tương lai để dự đoán chính kết quả đó."
     },
     {
       "number": 6,
-      "title": "Random Forest: combine many decision trees",
+      "title": "Random Forest predicts visit probability",
       "seconds": 95,
       "reveal_steps": 4,
       "notes": "Random Forest, viết tắt RF, là rừng ngẫu nhiên: một mô hình kết hợp nhiều cây quyết định. Nó dùng đặc điểm khách hàng để dự đoán xác suất truy cập trong một điều kiện email cụ thể.\n\nTrước hết, cây quyết định là gì? Đó là một chuỗi câu hỏi về đặc trưng. Các ngưỡng hỏi được học từ dữ liệu, không phải do em tự viết toàn bộ. Ví dụ minh họa: khách hàng B mua cách đây ba tháng, nên khi gặp câu hỏi có dưới hoặc bằng sáu tháng không, B đi theo nhánh Có. Cuối đường đi là một lá, tức nhóm quan sát học được xếp vào cùng vùng đặc trưng.\n\nGiả sử lá có 100 quan sát và 30 người truy cập. Cây đưa ra xác suất 30%. Một cây có thể thay đổi nhiều nếu dữ liệu học thay đổi. RF tạo các cây từ những mẫu học lấy ngẫu nhiên; khi chia nhánh cũng chỉ xét một phần đặc trưng ngẫu nhiên. Sau đó nó lấy trung bình xác suất để giảm sự phụ thuộc vào một cây.\n\nBa cây trên hình lần lượt cho 28%, 30% và 32%; trung bình là 30%. Project thực tế dùng 300 cây mỗi nhánh. Em dùng RF vì dữ liệu là bảng đặc trưng khách hàng và mô hình có thể học các quan hệ không đơn giản, chẳng hạn tác dụng của lịch sử mua có thể khác theo kênh mua. Đây là lựa chọn phù hợp để triển khai, chưa phải bằng chứng RF tốt nhất.\n\nĐầu ra RF là xác suất truy cập. Để biết email tạo thêm bao nhiêu so với không gửi, ta cần bước tổ chức và so sánh của T-Learner."
     },
     {
       "number": 7,
-      "title": "T-Learner: learn separately, then compare",
+      "title": "T-Learner estimates the extra effect",
       "seconds": 130,
       "reveal_steps": 3,
       "notes": "T-Learner là một cách ước lượng tác động bằng cách học riêng mô hình kết quả cho từng điều kiện, rồi lấy chênh lệch dự đoán giữa các điều kiện đó. Trong project, các mô hình thành phần là RF. T-Learner có thể sử dụng bộ học khác; cách tổ chức việc học và lấy chênh lệch mới là đặc điểm của phương pháp.\n\nTại sao dùng nó? Ta muốn biết cùng một kiểu khách hàng sẽ có xác suất truy cập thế nào khi không gửi, khi gửi Men's, hoặc khi gửi Women's. Nhưng dữ liệu của một người chỉ có kết quả thực tế dưới một phương án. T-Learner dùng dữ liệu các nhóm riêng để ước lượng những xác suất cần so sánh.\n\nNhìn phần Training. RF không gửi chỉ học từ người thực sự không nhận email. RF Men's chỉ học từ người nhận Men's; RF Women's tương tự. Mỗi mô hình nhận đặc điểm trước chiến dịch và học nhãn visit 0 hoặc 1 trong nhóm của nó. Ta không có cột tác động thật của từng người để đưa vào học.\n\nTiếp theo là Prediction. Cùng một bộ đặc trưng của B được đưa vào cả ba mô hình đã học. Giả sử ba xác suất lần lượt là 10%, 30% và 18%. Ta lấy 30 trừ 10 được Men's uplift 20 điểm phần trăm; lấy 18 trừ 10 được Women's uplift 8 điểm phần trăm.\n\nVậy tác dụng cụ thể là tạo hai điểm mức tăng thêm cho cùng hồ sơ khách hàng. Từ đó có thể xếp hạng khách hàng theo mức hưởng lợi dự đoán, hoặc chia nhóm để kiểm tra xem nhóm điểm cao có thực sự có chênh lệch quan sát cao hơn không. Đây là nhiệm vụ em đánh giá ở RQ2.\n\nRF là thành phần học xác suất bên trong. T-Learner bao gồm việc học riêng rồi lấy hiệu; không có mô hình thứ tư học sau ba RF. Các điểm vẫn là ước lượng cho hồ sơ kiểu B, không phải tác động thật đã biết của riêng B. Vì vậy, cần kiểm tra bằng dữ liệu giữ lại."
     },
     {
       "number": 8,
-      "title": "Why use separate learning and checking data?",
+      "title": "Separate data for learning and evaluation",
       "seconds": 45,
       "reveal_steps": 3,
       "notes": "Chia dữ liệu là tách phần dùng để học và phần dùng để kiểm tra. Mục đích là xem mô hình có dùng được với dữ liệu mà nó chưa học từ đó hay không.\n\nEm dùng 60% train để học các mẫu quan hệ, 20% validation để chọn cấu hình và giữ 20% test cho đánh giá cuối. Sau khi chọn cấu hình, mô hình được học lại trên train cộng validation, tương ứng 80% dữ liệu. Test vẫn đứng ngoài bước học và chọn cấu hình.\n\nNhờ vậy, các biểu đồ kiểm tra sau đây phản ánh mô hình đã cố định. Em không tiếp tục chỉnh mô hình theo kết quả test để làm biểu đồ đẹp hơn."
     },
     {
       "number": 9,
-      "title": "From uplift scores to customer groups",
+      "title": "Rank customers by predicted uplift",
       "seconds": 70,
       "reveal_steps": 3,
       "notes": "Ranking, hay xếp hạng, là sắp khách hàng theo một tiêu chí. Ở đây tiêu chí là uplift dự đoán, tức mức tăng thêm do email mà mô hình ước lượng.\n\nHàng thẻ minh họa được sắp từ thấp đến cao. Khi cần ưu tiên người hưởng lợi nhiều hơn, ta bắt đầu từ phía điểm cao. Tuy nhiên, có một thứ tự dự đoán chưa có nghĩa là thứ tự đó đúng.\n\nĐể kiểm tra, em chia điểm thành ba nhóm thấp, vừa và cao, gọi là score tiers. Trong mỗi nhóm đều có những người thực sự nhận email và những người không nhận email. Em so sánh tỷ lệ truy cập của hai nhánh để tính tác động quan sát của nhóm.\n\nNếu điểm mô hình hữu ích, nhóm điểm cao nên có mức tăng quan sát lớn hơn. Các nhóm được tạo từ dự đoán trước khi xem kết quả truy cập. Hai chiến dịch có hai bảng xếp hạng riêng; project chưa gộp chúng thành một chính sách tối ưu chọn email cho từng người."
     },
     {
       "number": 10,
-      "title": "RQ2: Do higher scores identify larger effects?",
+      "title": "RQ2: Do higher scores mean larger effects?",
       "seconds": 60,
       "reveal_steps": 1,
       "notes": "RQ2 dùng biểu đồ này để kiểm tra dự đoán. Trục ngang là nhóm điểm thấp, vừa, cao. Trục dọc là mức tăng xác suất truy cập theo điểm phần trăm. Đường màu có điểm tròn là chênh lệch quan sát giữa email và không gửi. Đường nét đứt có hình thoi là dự đoán trung bình của mô hình. Thanh đứng thể hiện bất định của chênh lệch quan sát; thanh dài hơn nghĩa là ước lượng kém chắc chắn hơn.\n\nVới Women's, tác động quan sát tăng từ 1,65 đến 4,13 rồi 8,72 điểm phần trăm. Nhóm có điểm cao hơn thực sự có mức tăng quan sát cao hơn khá rõ. Với Men's, đường quan sát tăng ít hơn đường dự đoán, nên mô hình phân tách mạnh hơn mức dữ liệu thể hiện.\n\nInsight chính là mức hữu ích khác theo chiến dịch. Biểu đồ nhóm chưa đủ chứng minh mô hình hơn một quy tắc đơn giản; vì vậy em kiểm tra thêm thứ tự bằng Qini."
     },
     {
       "number": 11,
-      "title": "Qini: does the ranking find extra visits early?",
+      "title": "Qini checks the quality of the ranking",
       "seconds": 70,
       "reveal_steps": 3,
       "notes": "Qini là một đường cong dùng để kiểm tra thứ tự ưu tiên khách hàng theo uplift. Nó trả lời: khi mới chọn phần đầu danh sách, cách xếp hạng có tìm được nhiều lượt truy cập tăng thêm không?\n\nVí dụ giả định bên trái chọn bốn trong 12 người theo thứ tự điểm cao trước. Số 1 là có truy cập, 0 là không. Hai người nhận email đều truy cập, còn hai người không gửi đều không truy cập. Hai nhánh có cùng số người nên gain là hai lượt tăng thêm. Ta đặt điểm ở 33,3% được chọn và gain 2. Mở rộng nhóm chọn sẽ tạo đường cong. Khi hai nhánh khác số người, công thức có bước điều chỉnh; chi tiết nằm ở phụ lục.\n\nBiểu đồ bên phải dùng dữ liệu thật khác với ví dụ bên trái. Trục ngang là phần trăm mẫu đã chọn; trục dọc là số lượt tăng thêm đã điều chỉnh theo nhánh. Đường tích lũy cao sớm gợi ý thứ tự ưu tiên có ích. Em so sánh với ngẫu nhiên và history rule, tức ưu tiên người từng mua đúng danh mục quảng bá. Women's tốt hơn ngẫu nhiên nhưng chưa vượt rõ history rule; các so sánh đầy đủ nằm ở phụ lục."
     },
     {
       "number": 12,
-      "title": "RQ3: Where do predictions match observations?",
+      "title": "RQ3: Do predictions match observed group effects?",
       "seconds": 60,
       "reveal_steps": 1,
       "notes": "RQ3 hỏi dự đoán phù hợp đến đâu trong những nhóm lịch sử mua hàng dễ diễn giải. Trục dọc có ba nhóm: từng chỉ mua sản phẩm nam, từng chỉ mua sản phẩm nữ và từng mua cả hai. Trục ngang là mức tăng truy cập, càng sang phải càng lớn. Điểm tròn cùng thanh ngang là tác động quan sát và khoảng tin cậy; hình thoi là dự đoán của mô hình.\n\nỞ Men's Email, dự đoán cho Men only khoảng 7,11 điểm phần trăm, nhỉnh hơn Women only khoảng 6,51. Nhưng quan sát lại khoảng 4,79 và 9,21: thứ tự bị đảo. Đây là một ví dụ rõ về sự không khớp.\n\nInsight là điểm mô hình cần được đối chiếu với dữ liệu, ngay cả khi số trung bình toàn bộ có vẻ hợp lý. Các nhóm nói về lịch sử mua, không phải giới tính; biểu đồ cũng không chứng minh lịch sử mua là nguyên nhân tạo ra sự khác biệt."
     },
     {
       "number": 13,
-      "title": "What the experiment and model teach us",
+      "title": "Thank you for listening",
       "seconds": 65,
       "reveal_steps": 1,
       "notes": "Em kết lại bằng vai trò của từng phần. Uplift là mức tăng thêm so với không gửi. RF học xác suất truy cập từ đặc điểm khách hàng. T-Learner học riêng theo từng điều kiện rồi lấy hiệu để tạo điểm uplift. Các điểm này dùng để xếp hạng và tạo nhóm; trực quan hóa giúp kiểm tra những dự đoán đó bằng kết quả quan sát.\n\nBa RQs cho thấy email có tác động trung bình dương, mức phân nhóm khác theo chiến dịch, và dự đoán chỉ khớp một phần với lịch sử mua. Kết quả chưa cho thấy mô hình vượt các cách so sánh một cách nhất quán.\n\nGiới hạn chính là một thí nghiệm năm 2008 với outcome hai tuần, không có nhãn tác động cá nhân hay đủ thông tin để tối ưu lợi nhuận. Điều cần giữ lại là cơ chế của kỹ thuật và cách kiểm chứng: mô hình đưa ra ước lượng, còn dữ liệu đánh giá quyết định ta được phép kết luận đến đâu. Em xin kết thúc phần trình bày."
     },
     {
       "number": 14,
-      "title": "Qini: full campaign comparisons",
+      "title": "Appendix: compare both campaign rankings",
       "seconds": null,
       "reveal_steps": 1,
       "notes": "Hai đường này dùng toàn bộ kết quả kiểm tra của từng cặp chiến dịch và control. Trục X là tỷ lệ mẫu cặp được chọn; trục Y là số lượt tăng thêm đã điều chỉnh theo số người nhận email. Mọi cách xếp hạng có cùng điểm cuối vì đến 100% thì đều chọn cùng một tập dữ liệu. Quy tắc lịch sử là biến nhị phân nên tạo hai khối đồng điểm lớn, không phải một mô hình đã được huấn luyện.\n\nQini chuẩn hóa đo diện tích vượt đường ngẫu nhiên, chia cho diện tích tham chiếu theo quy ước của project. Nó không có đơn vị, không phải accuracy hoặc phần trăm uplift. Men's model có Qini 0,0145, khoảng 95% [-0,0177; 0,0492], nên lợi thế so với ngẫu nhiên chưa rõ. Women's là 0,0757 [0,0381; 0,1132], hỗ trợ tốt hơn ngẫu nhiên.\n\nSo với history rule, dùng chênh lệch Qini theo cặp: Men's 0,0445 [0,0091; 0,0832]; Women's -0,0068 [-0,0322; 0,0184]. Do đó Women's chưa vượt rõ history rule. Không kết luận từ việc hai vùng bất định có chồng nhau hay không. Các so sánh mang tính khám phá và chưa điều chỉnh đa kiểm định."
     },
     {
       "number": 15,
-      "title": "Model settings and uncertainty",
+      "title": "Appendix: model settings and uncertainty",
       "seconds": null,
       "reveal_steps": 1,
       "notes": "Project chọn 300 cây mỗi arm, độ sâu tối đa 6 và tối thiểu 50 quan sát tại lá. Độ sâu và kích thước lá giúp kiểm soát độ phức tạp, nhưng không đảm bảo mô hình đúng. Có sáu cấu hình ứng viên từ hai độ sâu và ba kích thước lá. Một cấu hình chung được chọn bằng Qini validation trung bình của hai chiến dịch.\n\nGini và Qini là hai khái niệm khác nhau. Gini đo độ lẫn nhãn để cây chọn cách chia trong lúc học. Qini đánh giá thứ tự uplift ở validation hoặc test. RF bootstrap tạo các mẫu học cho nhiều cây; bootstrap đánh giá lấy mẫu lại dữ liệu test 2.000 lần để xem thống kê thay đổi bao nhiêu khi giữ cố định model.\n\nKhoảng tin cậy Qini chưa bao gồm bất định do huấn luyện và chọn cấu hình. Khoảng Newcombe-Wilson dùng cho chênh lệch hai tỷ lệ quan sát. Khoảng 95% không có nghĩa là tác động cá nhân có xác suất 95% nằm trong đó. Các khoảng theo từng điểm cũng không phải một bảo đảm đồng thời cho cả đường cong."
     },
     {
       "number": 16,
-      "title": "A real customer through the saved model",
+      "title": "Appendix: a customer through the fitted model",
       "seconds": null,
       "reveal_steps": 1,
       "notes": "Đây là trường hợp thật từ model đã lưu. Code chọn dòng test có row_id nhỏ nhất, không chọn theo kết quả thuận lợi. row_id bằng 0 là vị trí dòng trong nguồn, không phải mã khách hàng thật. Đặc trưng gồm recency 10, history 142,44, từng mua sản phẩm nam, chưa mua sản phẩm nữ, newbie 0, kênh Phone và khu vực Surburban theo cách viết trong CSV.\n\nCùng dòng này qua ba RF tạo xác suất khoảng 8,215%, 13,387% và 9,625%. Men's uplift khoảng 5,172 điểm phần trăm; Women's khoảng 1,410. Notebook diễn giải còn xuất xác suất của toàn bộ 900 cây và đường đi ở cây đầu của từng RF, rồi kiểm tra trung bình 300 cây khớp xác suất của rừng.\n\nBa xác suất vẫn là dự đoán. Không vì dòng thật mà có thể biết ba kết quả thực của cùng người. Phụ lục này kiểm chứng luồng triển khai và phép tính, không chứng minh các tác động cá nhân là đúng."
     },
     {
       "number": 17,
-      "title": "Qini: the arithmetic behind one point",
+      "title": "Appendix: calculate one Qini point",
       "seconds": null,
       "reveal_steps": 1,
       "notes": "Ví dụ giả định có 12 người, chia thành ba khối điểm bằng nhau. Trong mỗi khối đã chọn đều có cả email và control. Chọn bốn người đầu: email có hai lượt truy cập trên hai người, control có không lượt trên hai người, gain bằng 2. Chọn tám người: email có ba lượt trên bốn người, control có một lượt trên bốn người, gain vẫn bằng 2. Chọn tất cả: email ba trên sáu, control hai trên sáu, gain bằng 1.\n\nĐường có thể đi ngang hoặc giảm vì nhóm bổ sung không tạo nhiều chênh lệch như nhóm đầu. Ở đây hai nhánh bằng nhau nên phép điều chỉnh số người bằng 1. Dữ liệu thật có thể lệch số người nên cần nhân tỷ lệ email/control. Các đỉnh đường dùng cuối khối đồng điểm, không tùy tiện thay thứ tự trong khối để làm đường đẹp hơn."

@@ -429,7 +429,33 @@ def make_slides():
     s.text(80, 850, "Gain = email visits - control visits × (email count / control count)", 34)
     s.takeaway("The score determines order. Observed visits and arm counts determine gain.")
     slides.append(s)
+    apply_editorial_edits(slides)
     return slides
+
+
+def apply_editorial_edits(slides):
+    """Keep the local exports consistent with the copy edits made in Canva."""
+    normalize = lambda text: re.sub(r"\s+", " ", text).strip()
+    edits = json.loads((OUT / "slide_edits.json").read_text(encoding="utf-8"))["slides"]
+    for edit in edits:
+        slide = slides[edit["page"]-1]
+        matches = [item for item in slide.items
+                   if item["kind"] == "text" and normalize(item["text"]) == normalize(edit["old"])
+                   and ("match_x" not in edit or
+                        (abs(item["x"]-edit["match_x"]) < 1 and
+                         abs(item["y"]-edit["match_y"]) < 1))]
+        if len(matches) != 1:
+            raise ValueError(f"Editorial edit must match exactly one item: {edit['page']}, {edit['old']}")
+        item = matches[0]
+        if edit["text"] is None:
+            slide.items.remove(item)
+            continue
+        if item["text"] == slide.title:
+            slide.title = edit["text"]
+        item["text"] = edit["text"]
+        for key in ("x", "y", "width", "size", "color", "link", "bold"):
+            if key in edit:
+                item[key] = edit[key]
 
 
 def item_html(d):

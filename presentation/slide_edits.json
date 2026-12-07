@@ -1,0 +1,522 @@
+{
+  "description": "Editorial and layout refinements applied to the existing Canva presentation. Scientific exhibits and values are unchanged.",
+  "slides": [
+    {
+      "page": 1,
+      "old": "Who benefits from an email?",
+      "text": "Who Benefits from Email?",
+      "width": 1760,
+      "y": 190,
+      "size": 76
+    },
+    {
+      "page": 2,
+      "old": "One customer, one observed outcome",
+      "text": "The experiment: three randomized groups",
+      "width": 1760
+    },
+    {
+      "page": 2,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "DATA AND RESEARCH QUESTION 1",
+      "width": 1650
+    },
+    {
+      "page": 3,
+      "old": "RQ1: Emails increase average visits",
+      "text": "RQ1: Do emails increase average visits?",
+      "width": 1760
+    },
+    {
+      "page": 3,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "DATA AND RESEARCH QUESTION 1",
+      "width": 1650
+    },
+    {
+      "page": 4,
+      "old": "Uplift: the extra effect of an email",
+      "text": "Uplift measures the extra effect of email",
+      "width": 1760
+    },
+    {
+      "page": 4,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "METHOD / UPLIFT",
+      "width": 1650
+    },
+    {
+      "page": 5,
+      "old": "Preprocessing: prepare the model inputs",
+      "text": "Preprocessing: prepare customer features",
+      "width": 1760
+    },
+    {
+      "page": 5,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "METHOD / PREPROCESSING",
+      "width": 1650
+    },
+    {
+      "page": 6,
+      "old": "Random Forest: combine many decision trees",
+      "text": "Random Forest predicts visit probability",
+      "width": 1760
+    },
+    {
+      "page": 6,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "METHOD / RANDOM FOREST",
+      "width": 1650
+    },
+    {
+      "page": 7,
+      "old": "T-Learner: learn separately, then compare",
+      "text": "T-Learner estimates the extra effect",
+      "width": 1760
+    },
+    {
+      "page": 7,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "METHOD / T-LEARNER",
+      "width": 1650
+    },
+    {
+      "page": 8,
+      "old": "Why use separate learning and checking data?",
+      "text": "Separate data for learning and evaluation",
+      "width": 1760
+    },
+    {
+      "page": 8,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "MODEL EVALUATION",
+      "width": 1650
+    },
+    {
+      "page": 9,
+      "old": "From uplift scores to customer groups",
+      "text": "Rank customers by predicted uplift",
+      "width": 1760
+    },
+    {
+      "page": 9,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "RESEARCH QUESTION 2",
+      "width": 1650
+    },
+    {
+      "page": 10,
+      "old": "RQ2: Do higher scores identify larger effects?",
+      "text": "RQ2: Do higher scores mean larger effects?",
+      "width": 1760
+    },
+    {
+      "page": 10,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "RESEARCH QUESTION 2",
+      "width": 1650
+    },
+    {
+      "page": 11,
+      "old": "Qini: does the ranking find extra visits early?",
+      "text": "Qini checks the quality of the ranking",
+      "width": 1760
+    },
+    {
+      "page": 11,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "RESEARCH QUESTION 2",
+      "width": 1650
+    },
+    {
+      "page": 12,
+      "old": "RQ3: Where do predictions match observations?",
+      "text": "RQ3: Do predictions match observed group effects?",
+      "width": 1760
+    },
+    {
+      "page": 12,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "RESEARCH QUESTION 3",
+      "width": 1650
+    },
+    {
+      "page": 13,
+      "old": "What the experiment and model teach us",
+      "text": "Thank you for listening",
+      "width": 1760,
+      "size": 68
+    },
+    {
+      "page": 13,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "CONCLUSION",
+      "width": 1650
+    },
+    {
+      "page": 14,
+      "old": "Qini: full campaign comparisons",
+      "text": "Appendix: compare both campaign rankings",
+      "width": 1760
+    },
+    {
+      "page": 14,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "APPENDIX / QUESTIONS AND DISCUSSION",
+      "width": 1650
+    },
+    {
+      "page": 15,
+      "old": "Model settings and uncertainty",
+      "text": "Appendix: model settings and uncertainty",
+      "width": 1760
+    },
+    {
+      "page": 15,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "APPENDIX / QUESTIONS AND DISCUSSION",
+      "width": 1650
+    },
+    {
+      "page": 16,
+      "old": "A real customer through the saved model",
+      "text": "Appendix: a customer through the fitted model",
+      "width": 1760
+    },
+    {
+      "page": 16,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "APPENDIX / QUESTIONS AND DISCUSSION",
+      "width": 1650
+    },
+    {
+      "page": 17,
+      "old": "Qini: the arithmetic behind one point",
+      "text": "Appendix: calculate one Qini point",
+      "width": 1760
+    },
+    {
+      "page": 17,
+      "old": "HILLSTROM EMAIL UPLIFT",
+      "text": "APPENDIX / QUESTIONS AND DISCUSSION",
+      "width": 1650
+    },
+    {
+      "page": 1,
+      "old": "Visual evaluation of a Random Forest T-Learner",
+      "text": "Visual Evaluation of Email Uplift",
+      "y": 320,
+      "size": 42,
+      "width": 1700
+    },
+    {
+      "page": 1,
+      "old": "Estimating the extra visits an email may create",
+      "text": "A Random Forest T-Learner on the Hillstrom experiment",
+      "y": 410,
+      "size": 32,
+      "color": "#727B86",
+      "width": 1700
+    },
+    {
+      "page": 1,
+      "old": "Nguyễn Xuân Kiệt",
+      "text": "Nguyễn Xuân Kiệt",
+      "y": 645,
+      "size": 36
+    },
+    {
+      "page": 1,
+      "old": "Student ID 11247306 Class AI66A",
+      "text": "Student ID: 11247306    Class: AI66A",
+      "y": 707,
+      "size": 28,
+      "width": 1000
+    },
+    {
+      "page": 1,
+      "old": "National Economics University",
+      "text": "National Economics University",
+      "y": 755,
+      "size": 28
+    },
+    {
+      "page": 1,
+      "old": "Data: Hillstrom (2008). Technique: Künzel et al. (2019), Breiman (2001).",
+      "text": "Source code: github.com/kietxuan/hillstrom-email-uplift",
+      "y": 900,
+      "size": 29,
+      "color": "#006E91",
+      "width": 1700,
+      "link": "https://github.com/kietxuan/hillstrom-email-uplift"
+    },
+    {
+      "page": 1,
+      "old": "01 / 13",
+      "text": null
+    },
+    {
+      "page": 2,
+      "old": "Random assignment separates email effects from existing customer interest.",
+      "text": "Random assignment lets us compare email effects with visits that happen without email.",
+      "width": 1760
+    },
+    {
+      "page": 2,
+      "old": "Campaign names describe merchandise. They do not identify recipient gender.",
+      "text": "Men's and Women's Email refer to product categories. Recipients can belong to any gender."
+    },
+    {
+      "page": 3,
+      "old": "RQ1: How do visit outcomes differ across the three randomized groups?",
+      "text": "Compare website visit rates before introducing a model.",
+      "width": 1760
+    },
+    {
+      "page": 3,
+      "old": "Hillstrom (2008). Full sample. Effects: pointwise Newcombe-Wilson 95% confidence intervals.",
+      "text": "Hillstrom (2008), full sample. pp = percentage points. CI = confidence interval. Newcombe-Wilson method."
+    },
+    {
+      "page": 4,
+      "old": "Extra probability",
+      "text": "Uplift",
+      "width": 500
+    },
+    {
+      "page": 4,
+      "old": "Purpose: prioritize customers whose behavior is expected to change more because of email.",
+      "text": "Uplift helps prioritize customers with a larger expected increase due to email."
+    },
+    {
+      "page": 5,
+      "old": "Preprocessing converts customer information into numeric features the models can use",
+      "text": "Convert customer information into numbers using only information available before the campaign.",
+      "width": 1760
+    },
+    {
+      "page": 5,
+      "old": "Keep visit, conversion and spend out of X",
+      "text": "X = customer features. Exclude visit, conversion and spend.",
+      "width": 980,
+      "size": 30
+    },
+    {
+      "page": 6,
+      "old": "Random Forest (RF) averages decision-tree predictions to estimate visit probability",
+      "text": "Random Forest (RF) combines many trees. Each tree follows questions learned from data.",
+      "width": 1760
+    },
+    {
+      "page": 6,
+      "old": "Why many trees? Their average reduces dependence on a single tree's particular splits",
+      "text": "Averaging many trees makes predictions less dependent on one tree.",
+      "width": 980
+    },
+    {
+      "page": 6,
+      "old": "Illustrative tree, leaf counts and probabilities. The project uses 300 trees per arm.",
+      "text": "Illustrative tree, leaf counts and probabilities. The project uses 300 trees per email group."
+    },
+    {
+      "page": 7,
+      "old": "A T-Learner estimates effects by learning a separate outcome model for each condition",
+      "text": "Train one response model per condition, then subtract the No Email probability.",
+      "width": 1760
+    },
+    {
+      "page": 7,
+      "old": "Women's: 18% - 10% = 8 pp",
+      "text": "Women's uplift: 18% - 10% = 8 pp",
+      "width": 800
+    },
+    {
+      "page": 8,
+      "old": "Data splitting separates learning from the final check on customers the model has not learned from",
+      "text": "Learn and choose settings first. Evaluate on a separate test sample.",
+      "width": 1760
+    },
+    {
+      "page": 8,
+      "old": "Test: evaluate the model on data kept out of learning and selection",
+      "text": "Test: check performance on customers excluded from fitting and model selection",
+      "width": 1760
+    },
+    {
+      "page": 9,
+      "old": "Ranking orders customers by predicted extra benefit, then groups them for checking",
+      "text": "Sort each campaign's scores into low, medium and high groups, then check their effects.",
+      "width": 1760
+    },
+    {
+      "page": 9,
+      "old": "Within each tier:",
+      "text": "Within each score group:",
+      "width": 1000
+    },
+    {
+      "page": 10,
+      "old": "RQ2: Do customers with higher uplift scores show larger observed email effects?",
+      "text": "Compare average model predictions with observed effects in each test score group.",
+      "width": 1760
+    },
+    {
+      "page": 10,
+      "old": "Women's tiers separate more clearly. Men's predictions exaggerate the separation.",
+      "text": "Women's groups separate more clearly. Men's model predicts larger gaps than observed."
+    },
+    {
+      "page": 11,
+      "old": "A Qini curve tracks extra visits as more customers enter the group, highest scores first",
+      "text": "Include customers from highest to lowest score and track the cumulative extra visits.",
+      "width": 1760
+    },
+    {
+      "page": 11,
+      "old": "Selected pair sample",
+      "text": "Selected customers (%)"
+    },
+    {
+      "page": 11,
+      "old": "Left: illustrative data. Right: saved Women's test curves. No uncertainty bands here; see Q&A for paired intervals.",
+      "text": "Left: illustration. Right: Women's Email test data. Ranking includes email and control records. Paired intervals: Appendix."
+    },
+    {
+      "page": 11,
+      "old": "Purpose: check whether model ranking improves on simpler ways to prioritize customers.",
+      "text": "Compare T-Learner with random ranking and a rule based on earlier product purchases."
+    },
+    {
+      "page": 12,
+      "old": "RQ3: Compare model predictions with observed effects in familiar purchase-history groups",
+      "text": "Group customers by earlier purchases of men's products, women's products, or both.",
+      "width": 1760
+    },
+    {
+      "page": 12,
+      "old": "Men only",
+      "text": "Men's only",
+      "match_x": 100,
+      "match_y": 427
+    },
+    {
+      "page": 12,
+      "old": "Men only",
+      "text": "Men's only",
+      "match_x": 1030,
+      "match_y": 427
+    },
+    {
+      "page": 12,
+      "old": "Women only",
+      "text": "Women's only",
+      "match_x": 100,
+      "match_y": 572
+    },
+    {
+      "page": 12,
+      "old": "Women only",
+      "text": "Women's only",
+      "match_x": 1030,
+      "match_y": 572
+    },
+    {
+      "page": 12,
+      "old": "Men's model reverses the observed ordering of the two single-category groups.",
+      "text": "For Men's Email, the model reverses the observed order of the two single-category groups."
+    },
+    {
+      "page": 13,
+      "old": "The technique is understandable and testable. Its usefulness requires evidence.",
+      "text": "Questions and discussion",
+      "color": "#006E91",
+      "size": 32,
+      "width": 1760
+    },
+    {
+      "page": 13,
+      "old": "Both campaigns increase average website visits",
+      "text": "Both emails increase average website visits."
+    },
+    {
+      "page": 13,
+      "old": "Ranking evidence varies by campaign and comparator",
+      "text": "Ranking performance depends on the campaign and comparison method."
+    },
+    {
+      "page": 13,
+      "old": "Purchase-history comparisons reveal partial prediction mismatch",
+      "text": "Predicted and observed group effects only partly agree."
+    },
+    {
+      "page": 13,
+      "old": "One 2008 experiment. Two-week visits. No individual-effect labels. No validated profit-maximizing or optimal three-action policy.",
+      "text": "Scope: one 2008 experiment and website visits within two weeks.\nThe study does not validate profit or an optimal sending policy.",
+      "y": 765,
+      "size": 27,
+      "width": 1760
+    },
+    {
+      "page": 13,
+      "old": "RF learns response probabilities. T-Learner turns their differences into uplift estimates.",
+      "text": "Main lesson: estimate the extra effect, then check it against observed data."
+    },
+    {
+      "page": 14,
+      "old": "Compare methods using paired Qini differences, rather than overlapping curve bands.",
+      "text": "Compare each method with T-Learner using paired Qini differences and 95% intervals.",
+      "width": 1760
+    },
+    {
+      "page": 14,
+      "old": "Selected pair sample",
+      "text": "Selected customers (%)",
+      "match_x": 190,
+      "match_y": 713
+    },
+    {
+      "page": 14,
+      "old": "Selected pair sample",
+      "text": "Selected customers (%)",
+      "match_x": 1090,
+      "match_y": 713
+    },
+    {
+      "page": 15,
+      "old": "Trees per arm",
+      "text": "Trees per email group",
+      "width": 500
+    },
+    {
+      "page": 15,
+      "old": "Minimum leaf size",
+      "text": "Minimum rows per leaf",
+      "width": 500
+    },
+    {
+      "page": 16,
+      "old": "The smallest held-out row_id illustrates actual fitted-model inference.",
+      "text": "Follow one record from the test sample through the three trained Random Forests.",
+      "width": 1760
+    },
+    {
+      "page": 16,
+      "old": "recency: 10",
+      "text": "recency: 10 months",
+      "width": 600
+    },
+    {
+      "page": 16,
+      "old": "history: 142.44",
+      "text": "history: $142.44",
+      "width": 600
+    },
+    {
+      "page": 17,
+      "old": "A hand-worked example uses the same gain formula as the project.",
+      "text": "Calculate cumulative extra visits from the email and control records selected so far.",
+      "width": 1760
+    }
+  ]
+}

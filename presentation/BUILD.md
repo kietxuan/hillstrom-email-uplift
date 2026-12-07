@@ -10,6 +10,7 @@ Editable Canva version: [Hillstrom Email Uplift, Concepts Explained](https://www
 - `Hillstrom_15min.pdf`: vector PDF, with each page showing its complete state. Finish the main talk at page 13, which includes a clickable GitHub source-code link. The offline HTML includes the same link.
 - `canva_import.html`: static, annotated pages for editable Canva import, including presenter notes. Browser event handlers and reveal animation do not transfer through Canva's document import.
 - `slide_manifest.json`: page titles, timings, reveal counts, and presenter notes.
+- `slide_edits.json`: the copy and layout refinements shared by the Canva presentation and local exports. The cover and conclusion include clickable source-code links.
 - `figures/`: labeled teaching diagrams in PNG and vector PDF.
 - `data/`: hypothetical teaching cases and a deterministic example from the actual saved model. File names explicitly distinguish `illustrative_` and `actual_` data.
 
